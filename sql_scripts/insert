@@ -1,0 +1,150 @@
+# The values were generated with the help of AI (need to check through them).
+
+INSERT INTO HistoricalFigure VALUES
+(1, 'Albert Einstein', DATE '1879-03-14', DATE '1955-04-18', 76, 'Scientism', 'Physicist', 'German'),
+(2, 'Marie Curie', DATE '1867-11-07', DATE '1934-07-04', 66, 'Scientism', 'Chemist', 'Polish'),
+(3, 'Mahatma Gandhi', DATE '1869-10-02', DATE '1948-01-30', 78, 'Pacifism', 'Political Leader', 'Indian'),
+(4, 'Leonardo da Vinci', DATE '1452-04-15', DATE '1519-05-02', 67, 'Renaissance Humanism', 'Artist', 'Italian'),
+(5, 'Martin Luther King Jr.', DATE '1929-01-15', DATE '1968-04-04', 39, 'Civil Rights', 'Activist', 'American');
+
+INSERT INTO Movement VALUES
+(1, 'Scientific Revolution', 'Intellectual', DATE '1543-01-01', DATE '1700-12-31', '157 years'),
+(2, 'Renaissance', 'Cultural', DATE '1400-01-01', DATE '1600-12-31', '200 years'),
+(3, 'Civil Rights Movement', 'Political', DATE '1954-12-01', DATE '1968-04-04', '14 years'),
+(4, 'Industrial Revolution', 'Economic', DATE '1760-01-01', DATE '1840-12-31', '80 years'),
+(5, 'Enlightenment', 'Intellectual', DATE '1685-01-01', DATE '1815-12-31', '130 years');
+
+INSERT INTO Event VALUES
+(1, 1, 'Publication of Principia Mathematica', 'Scientific', DATE '1687-07-05', DATE '1687-07-05', '1 day'),
+(2, 2, 'Mona Lisa Painted', 'Art', DATE '1503-01-01', DATE '1506-12-31', '4 years'),
+(3, 3, 'March on Washington', 'Political', DATE '1963-08-28', DATE '1963-08-28', '1 day'),
+(4, 4, 'First Steam Engine Developed', 'Industrial', DATE '1769-01-01', DATE '1769-12-31', '1 year'),
+(5, 5, 'Publication of Encyclopédie', 'Intellectual', DATE '1751-01-01', DATE '1772-12-31', '21 years');
+
+INSERT INTO Artifact VALUES
+(1, 'Theory of Relativity Manuscript', DATE '1905-06-30', 'Revolutionized physics'),
+(2, 'Periodic Table', DATE '1869-03-06', 'Organized chemical elements'),
+(3, 'Civil Rights Speech Transcript', DATE '1963-08-28', 'Inspired millions'),
+(4, 'Mona Lisa', DATE '1506-12-31', 'Iconic artwork'),
+(5, 'Steam Engine Prototype', DATE '1769-01-01', 'Enabled industrialization');
+
+INSERT INTO Organization VALUES
+(1, 'Royal Society', 'Scientific', DATE '1660-11-28'),
+(2, 'Académie des Sciences', 'Scientific', DATE '1666-12-22'),
+(3, 'NAACP', 'Civil Rights', DATE '1909-02-12'),
+(4, 'Louvre Museum', 'Cultural', DATE '1793-08-10'),
+(5, 'International Labour Organization', 'Political', DATE '1919-04-11');
+
+INSERT INTO Location VALUES
+('Louvre', 'Paris', 'France', 'Museum'),
+('Princeton University', 'Princeton', 'USA', 'University'),
+('Sabarmati Ashram', 'Ahmedabad', 'India', 'Historical Site'),
+('Royal Society HQ', 'London', 'UK', 'Organization'),
+('NAACP HQ', 'New York', 'USA', 'Organization');
+
+INSERT INTO Citation VALUES
+('https://example.com/einstein', 'Albert Einstein Biography', 'J. Smith', DATE '2020-01-01'),
+('https://example.com/curie', 'Marie Curie Life', 'A. Brown', DATE '2019-05-10'),
+('https://example.com/gandhi', 'Gandhi Timeline', 'R. Patel', DATE '2018-08-15'),
+('https://example.com/da-vinci', 'Leonardo da Vinci Works', 'L. Rossi', DATE '2017-03-22'),
+('https://example.com/mlk', 'Martin Luther King Jr. Speech', 'M. Johnson', DATE '2016-04-04');
+
+INSERT INTO EventOutcome VALUES
+(1, 'Scientific Breakthrough', 'Laid foundation of classical mechanics', 'High'),
+(2, 'Artistic Achievement', 'Created a world-famous painting', 'High'),
+(3, 'Political Influence', 'Inspired civil rights legislation', 'High'),
+(4, 'Industrial Innovation', 'Enabled industrial machinery', 'High'),
+(5, 'Intellectual Advancement', 'Spread Enlightenment ideas', 'Medium');
+
+INSERT INTO IntellectualIdea VALUES
+(1, 'Theory', 'Physics', 'Global'),
+(2, 'Discovery', 'Chemistry', 'Global'),
+(3, 'Speech', 'Political Science', 'National'),
+(5, 'Invention', 'Engineering', 'Global'),
+(4, 'Artistic Concept', 'Fine Arts', 'Global');
+
+INSERT INTO PhysicalObject VALUES
+(4, 'Oil on wood', '77x53 cm', 18.0),
+(5, 'Iron and wood', '2x1x1 m', 1500.0);
+
+INSERT INTO Textual VALUES
+(1, 'Manuscript', 'Public Domain', 'German'),
+(2, 'Table', 'Public Domain', 'Russian'),
+(3, 'Speech Transcript', 'Copyrighted', 'English');
+
+INSERT INTO ParticipatedIn VALUES
+(1, 1, 'Author'),
+(2, 4, 'Painter'),
+(3, 5, 'Leader'),
+(4, 1, 'Inventor'),
+(5, 2, 'Contributor');
+
+INSERT INTO CreatedBy VALUES
+(1, 1, 'Author'),
+(2, 2, 'Chemist'),
+(3, 5, 'Speaker'),
+(4, 4, 'Painter'),
+(5, 1, 'Inventor');
+
+INSERT INTO RestsAt VALUES
+(4, 'Louvre', 'Paris', 'France', DATE '1506-12-31', DATE '2026-01-01', '520 years'),
+(1, 'Princeton University', 'Princeton', 'USA', DATE '1905-06-30', DATE '2026-01-01', '121 years'),
+(2, 'Académie des Sciences', 'Paris', 'France', DATE '1869-03-06', DATE '2026-01-01', '157 years'),
+(3, 'NAACP HQ', 'New York', 'USA', DATE '1963-08-28', DATE '2026-01-01', '63 years'),
+(5, 'Royal Society HQ', 'London', 'UK', DATE '1769-01-01', DATE '2026-01-01', '257 years');
+
+INSERT INTO LocatedAt VALUES
+(1, 'Princeton University', 'Princeton', 'USA'),
+(2, 'Louvre', 'Paris', 'France'),
+(3, 'Washington D.C.', 'Washington', 'USA'),
+(4, 'Manchester', 'Manchester', 'UK'),
+(5, 'Paris', 'Paris', 'France');
+
+INSERT INTO MemberOf VALUES
+(1, 1, 'Member'),
+(2, 2, 'Member'),
+(3, 3, 'Leader'),
+(4, 4, 'Advisor'),
+(5, 3, 'Speaker');
+
+INSERT INTO OrganizationData VALUES
+('https://example.com/einstein', 1, 'Royal Society membership records'),
+('https://example.com/curie', 2, 'Académie des Sciences historical data'),
+('https://example.com/mlk', 3, 'NAACP archives'),
+('https://example.com/da-vinci', 4, 'Louvre museum records'),
+('https://example.com/gandhi', 5, 'ILO archives');
+
+INSERT INTO EventData VALUES
+('https://example.com/einstein', 1, 'Principia Mathematica influence documented'),
+('https://example.com/da-vinci', 2, 'Mona Lisa painting history'),
+('https://example.com/mlk', 3, 'March on Washington detailed report'),
+('https://example.com/einstein', 4, 'First Steam Engine development report'),
+('https://example.com/curie', 5, 'Encyclopédie publication history');
+
+INSERT INTO FigureData VALUES
+('https://example.com/einstein', 1, 'Biography and achievements of Einstein'),
+('https://example.com/curie', 2, 'Biography and achievements of Curie'),
+('https://example.com/gandhi', 3, 'Gandhi life and leadership'),
+('https://example.com/da-vinci', 4, 'Works of Leonardo da Vinci'),
+('https://example.com/mlk', 5, 'Martin Luther King Jr. civil rights work');
+
+INSERT INTO MovementData VALUES
+('https://example.com/einstein', 1, 'Scientific Revolution historical analysis'),
+('https://example.com/da-vinci', 2, 'Renaissance art overview'),
+('https://example.com/mlk', 3, 'Civil Rights Movement timeline'),
+('https://example.com/curie', 4, 'Industrial Revolution inventions'),
+('https://example.com/gandhi', 5, 'Enlightenment philosophy overview');
+
+INSERT INTO ArtifactData VALUES
+('https://example.com/einstein', 1, 'Relativity manuscript analysis'),
+('https://example.com/curie', 2, 'Periodic Table discovery details'),
+('https://example.com/mlk', 3, 'Speech transcript and impact'),
+('https://example.com/da-vinci', 4, 'Mona Lisa art analysis'),
+('https://example.com/einstein', 5, 'Steam engine prototype documentation');
+
+INSERT INTO Mentored VALUES
+(1, 2),
+(4, 1),
+(2, 3),
+(3, 5),
+(4, 5);

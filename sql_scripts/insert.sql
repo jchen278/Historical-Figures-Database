@@ -1,0 +1,166 @@
+-- Insert statements values are not informationally accurate and are just for testing purposes.
+
+--- Historical Figures ---
+INSERT INTO HistoricalFigure VALUES (1, 'Isaac Newton', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+INSERT INTO HistoricalFigure VALUES (2, 'Albert Einstein', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+INSERT INTO HistoricalFigure VALUES (3, 'Thomas Edison', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+INSERT INTO HistoricalFigure VALUES (4, 'Leonardo da Vinci', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+INSERT INTO HistoricalFigure VALUES (5, 'William Shakespeare', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+
+--- Movements ---
+INSERT INTO Movement VALUES (1, 'Scientific Revolution', 'Intellectual', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+INSERT INTO Movement VALUES (2, 'Modern Physics', 'Intellectual', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+INSERT INTO Movement VALUES (3, 'Industrial Revolution', 'Technological', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+INSERT INTO Movement VALUES (4, 'Renaissance', 'Artistic', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+INSERT INTO Movement VALUES (5, 'Elizabethan Era', 'Literary', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+
+--- Events ---
+INSERT INTO Event VALUES (1, 1, 'Discovery of Laws of Motion', 'Scientific', DATE '1919-05-26', DATE '1920-03-03', '9 months');
+INSERT INTO Event VALUES (1, 2, 'Principia Mathematica Published', 'Scientific', DATE '1920-03-02', DATE '1920-03-03', '1 day');
+INSERT INTO Event VALUES (3, 3, 'First Public Demonstration of the Light Bulb', 'Technological', DATE '1920-03-02', DATE '1920-03-03', '1 day');
+INSERT INTO Event VALUES (4, 4, 'Painting of Mona Lisa', 'Artistic', DATE '1919-05-26', DATE '1920-03-03', '9 months');
+INSERT INTO Event VALUES (4, 5, 'Painting of The Last Supper', 'Artistic', DATE '1919-05-26', DATE '1920-03-03', '9 months');
+
+--- Artifacts ---
+INSERT INTO Artifact VALUES (1, 'Mona Lisa', DATE '1920-03-03', 'Iconic Painting');
+INSERT INTO Artifact VALUES (2, 'The Last Supper', DATE '1920-03-03', 'Iconic Painting');
+INSERT INTO Artifact VALUES (3, 'Light Bulb', DATE '1920-03-03', 'Iconic Invention');
+INSERT INTO Artifact VALUES (4, 'Phonograph', DATE '1920-03-03', 'Iconic Invention');
+INSERT INTO Artifact VALUES (5, 'Electric Pen', DATE '1920-03-03', 'Iconic Invention');
+INSERT INTO Artifact VALUES (6, 'Theory of Relativity', DATE '1920-03-03', 'Iconic Theory');
+INSERT INTO Artifact VALUES (7, 'Quantum Theory of Light', DATE '1920-03-03', 'Iconic Theory');
+INSERT INTO Artifact VALUES (8, 'First Law of Motion', DATE '1920-03-03', 'Iconic Law');
+INSERT INTO Artifact VALUES (9, 'Second Law of Motion', DATE '1920-03-03', 'Iconic Law');
+INSERT INTO Artifact VALUES (10, 'Third Law of Motion', DATE '1920-03-03', 'Iconic Law');
+INSERT INTO Artifact VALUES (11, 'Hamlet', DATE '1920-03-03', 'Iconic play');
+INSERT INTO Artifact VALUES (12, 'Macbeth', DATE '1920-03-03', 'Iconic play');
+INSERT INTO Artifact VALUES (13, 'Romeo and Juliet', DATE '1920-03-03', 'Iconic play');
+INSERT INTO Artifact VALUES (14, 'King Lear', DATE '1920-03-03', 'Iconic play');
+INSERT INTO Artifact VALUES (15, 'Othello', DATE '1920-03-03', 'Iconic play');
+
+--- Organizations ---
+INSERT INTO Organization VALUES (1, 'The Royal Society', 'Scientific', DATE '1760-01-01');
+INSERT INTO Organization VALUES (2, 'Prussian Academy of Sciences', 'Scientific', DATE '1760-01-01');
+INSERT INTO Organization VALUES (3, 'German Academy of Sciences', 'Scientific', DATE '1760-01-01');
+INSERT INTO Organization VALUES (4, 'Menlo Park', 'Technological', DATE '1760-01-01');
+INSERT INTO Organization VALUES (5, 'Kings Men Theatre Company', 'Theatre Company', DATE '1760-01-01');
+
+--- Locations ---
+INSERT INTO Location VALUES ('Florence', 'Florence', 'Italy', 'Cultural / Artistic Center');
+INSERT INTO Location VALUES ('Santa Maria delle Grazie', 'Milan', 'Italy', 'Church / Museum');
+INSERT INTO Location VALUES ('Louvre Museum', 'Paris', 'France', 'Art Gallery');
+INSERT INTO Location VALUES ('Menlo Park Laboratory', 'Menlo Park', 'USA', 'Research Laboratory');
+INSERT INTO Location VALUES ('Globe Theatre', 'London', 'England', 'Museum');
+INSERT INTO Location VALUES ('Cambridge University', 'Cambridge', 'England', 'University');
+
+--- Citations ---
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 'Mona Lisa', 'Fred Jones', DATE '2020-08-17');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 'Theory of relativity', 'Bobby Fisher', DATE '2020-08-17');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 'Newtons laws of motion', 'Marry Janes', DATE '2020-08-17');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Phonograph', 'Phonograph', 'John Smith', DATE '2020-08-17');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Hamlet', 'Hamlet', 'Blake Johnson', DATE '2020-08-17');
+
+--- EventOutcome ---
+INSERT INTO EventOutcome VALUES (1,'Scientific Breakthrough','The event resulted in a major scientific breakthrough','High');
+INSERT INTO EventOutcome VALUES (2,'Scientific Publication','The event resulted in a significant scientific publication','High');
+INSERT INTO EventOutcome VALUES (3,'Technological Innovation','The event resulted in a major technological innovation','High');
+INSERT INTO EventOutcome VALUES (4,'Iconic Artwork','The event resulted in an iconic artwork','High');
+INSERT INTO EventOutcome VALUES (5,'Iconic Artwork','The event resulted in an iconic artwork','High');
+
+--- IntellectualIdea ---
+INSERT INTO IntellectualIdea VALUES (6, 'Theory', 'Physics', 'Universal theory of relativity');
+INSERT INTO IntellectualIdea VALUES (7, 'Theory', 'Physics', 'Quantum theory of light');
+INSERT INTO IntellectualIdea VALUES (8, 'Law', 'Physics', 'First law of motion');
+INSERT INTO IntellectualIdea VALUES (9, 'Law', 'Physics', 'Second law of motion');
+INSERT INTO IntellectualIdea VALUES (10, 'Law', 'Physics', 'Third law of motion');
+
+--- PhysicalObject ---
+INSERT INTO PhysicalObject VALUES (1, 'Canvas', '400x200 cm', 10);
+INSERT INTO PhysicalObject VALUES (2, 'Canvas', '400x200 cm', 10);
+INSERT INTO PhysicalObject VALUES (3, 'Glass and metal', '18x8x3 cm', 10);
+INSERT INTO PhysicalObject VALUES (4, 'Metal and wood', '40x40x40 cm', 10);
+INSERT INTO PhysicalObject VALUES (5, 'Metal and wood', '40x40x40 cm', 10);
+
+--- Textual ---
+INSERT INTO Textual VALUES (11, 'Play', 'Non-Legally Binding', 'English');
+INSERT INTO Textual VALUES (12, 'Play', 'Non-Legally Binding', 'English');
+INSERT INTO Textual VALUES (13, 'Play', 'Non-Legally Binding', 'English');
+INSERT INTO Textual VALUES (14, 'Play', 'Non-Legally Binding', 'English');
+INSERT INTO Textual VALUES (15, 'Play', 'Non-Legally Binding', 'English');
+
+--- ParticipatedIn ---
+INSERT INTO ParticipatedIn VALUES (1, 1, 'Discoverer');
+INSERT INTO ParticipatedIn VALUES (2, 1, 'Author');
+INSERT INTO ParticipatedIn VALUES (3, 3, 'Inventor');
+INSERT INTO ParticipatedIn VALUES (4, 4, 'Painter');
+INSERT INTO ParticipatedIn VALUES (5, 4, 'Painter');
+
+--- CreatedBy ---
+INSERT INTO CreatedBy VALUES (1, 4, 'Painter');
+INSERT INTO CreatedBy VALUES (3, 3, 'Inventor');
+INSERT INTO CreatedBy VALUES (6, 2, 'Physicist');
+INSERT INTO CreatedBy VALUES (8, 1, 'Physicist');
+INSERT INTO CreatedBy VALUES (11, 5, 'Playwright');
+
+--- RestsAt ---
+INSERT INTO RestsAt VALUES (1, 'Louvre Museum', 'Paris', 'France', DATE '1920-03-03', DATE '9999-12-31', 'Ongoing');
+INSERT INTO RestsAt VALUES (11, 'Globe Theatre', 'London', 'England', DATE '1920-03-03', DATE '9999-12-31', 'Ongoing');
+INSERT INTO RestsAt VALUES (12, 'Globe Theatre', 'London', 'England', DATE '1920-03-03', DATE '9999-12-31', 'Ongoing');
+INSERT INTO RestsAt VALUES (13, 'Globe Theatre', 'London', 'England', DATE '1920-03-03', DATE '9999-12-31', 'Ongoing');
+INSERT INTO RestsAt VALUES (14, 'Globe Theatre', 'London', 'England', DATE '1920-03-03', DATE '9999-12-31', 'Ongoing');
+
+--- LocatedAt ---
+INSERT INTO LocatedAt VALUES (1, 'Cambridge University', 'Cambridge', 'England');
+INSERT INTO LocatedAt VALUES (2, 'Cambridge University', 'Cambridge', 'England');
+INSERT INTO LocatedAt VALUES (3, 'Menlo Park Laboratory', 'Menlo Park', 'USA');
+INSERT INTO LocatedAt VALUES (4, 'Florence', 'Florence', 'Italy');
+INSERT INTO LocatedAt VALUES (5, 'Santa Maria delle Grazie', 'Milan', 'Italy');
+
+--- MemberOf ---
+INSERT INTO MemberOf VALUES (1, 1, 'Member');
+INSERT INTO MemberOf VALUES (2, 2, 'Member');
+INSERT INTO MemberOf VALUES (3, 3, 'Founder');
+INSERT INTO MemberOf VALUES (4, 4, 'Member');
+INSERT INTO MemberOf VALUES (5, 5, 'Playwright');
+
+--- Mentored relationships ---
+INSERT INTO Mentored VALUES (1, 2);
+INSERT INTO Mentored VALUES (1, 3);
+INSERT INTO Mentored VALUES (1, 4);
+INSERT INTO Mentored VALUES (2, 3);
+INSERT INTO Mentored VALUES (3, 5);
+
+--- OrganizationData ---
+INSERT INTO OrganizationData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 1, 'Information on The Royal Society');
+INSERT INTO OrganizationData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 2, 'Information on the Prussian Academy of Sciences');
+INSERT INTO OrganizationData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 3, 'Information on the German Academy of Sciences');
+INSERT INTO OrganizationData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 4, 'Information on the Menlo Park');
+INSERT INTO OrganizationData VALUES ('https://en.wikipedia.org/wiki/Hamlet', 5, 'Information on the Kings Men Theatre Company');
+
+--- EventData ---
+INSERT INTO EventData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 1, 'Information on the Discovery of Laws of Motion');
+INSERT INTO EventData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 2, 'Information on the Publication of Principia Mathematica');
+INSERT INTO EventData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 3, 'Information on Edison’s public demonstration of the Phonograph');
+INSERT INTO EventData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 4, 'Information on the Creation of the Mona Lisa');
+INSERT INTO EventData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 5, 'Information on The Last Supper');
+
+--- FigureData ---
+INSERT INTO FigureData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 4, 'Biography of Leonardo da Vinci.');
+INSERT INTO FigureData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 2, 'Biography of Albert Einstein.');
+INSERT INTO FigureData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 1, 'Biography of Isaac Newton.');
+INSERT INTO FigureData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 3, 'Biography of Thomas Edison.');
+INSERT INTO FigureData VALUES ('https://en.wikipedia.org/wiki/Hamlet', 5, 'Biography of William Shakespeare.');
+
+--- ArtifactData ---
+INSERT INTO ArtifactData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 1, 'Information on the Mona Lisa.');
+INSERT INTO ArtifactData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 6, 'Information on the Einsteins Theory of Relativity.');
+INSERT INTO ArtifactData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 8, 'Information on the Newtons First Law of Motion.');
+INSERT INTO ArtifactData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 4, 'Information on the Phonograph invention.');
+INSERT INTO ArtifactData VALUES ('https://en.wikipedia.org/wiki/Hamlet', 11, 'Information on the Hamlet play.');
+
+--- MovementData ---
+INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Newtons_laws_of_motion', 1, 'Information on the Scientific Revolution.');
+INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relativity', 2, 'Information on the Modern Physics.');
+INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 3, 'Information on the Industrial Revolution.');
+INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 4, 'Information on the Renaissance.');
+INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Hamlet', 5, 'Information on the Elizabethan Era.');

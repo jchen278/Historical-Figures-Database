@@ -1,0 +1,24 @@
+{
+  "name": "team_76",
+  "description": "CPSC 304 Course Project",
+  "private": true,
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.students.cs.ubc.ca/CPSC304-2025W-T2/team_76.git"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "yarn": "^1.22.22"
+  },
+  "scripts": {
+    "test": "mocha --require ts-node/register --timeout 10000 --extension .spec.ts --recursive test",
+    "start": "ts-node src/index.ts",
+    "build": "tsc && yarn prettier:check",
+    "prettier:fix": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\""
+  }
+}

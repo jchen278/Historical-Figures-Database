@@ -4,7 +4,7 @@
 cd %~dp0
 
 :: Configure the oracle instant client env variable
-set PATH=%PATH%;C:\Users\johnt\OneDrive\instantclient_19_20
+set PATH=%PATH%;C:\Users\johnt\instantclient_19_20
 
 :: Start Node application
 node server.js

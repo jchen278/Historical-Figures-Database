@@ -142,11 +142,77 @@ async function countDemotable() {
     });
 }
 
+async function updateHistoricalFigure(figure) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE HistoricalFigure
+            SET name = :name,
+                BirthDate = :BirthDate,
+                DeathDate = :DeathDate,
+                Lifespan = :Lifespan,
+                Ideology = :Ideology,
+                Occupation = :Occupation,
+                Nationality = :Nationality
+            WHERE figureID = :figureID`,
+            {
+                figureID: figure.figureID,
+                name: figure.name,
+                BirthDate: figure.BirthDate,
+                DeathDate: figure.DeathDate,
+                Lifespan: figure.Lifespan,
+                Ideology: figure.Ideology,
+                Occupation: figure.Occupation,
+                Nationality: figure.Nationality
+            },
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function getArtifactsByFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT hf.Name, a.Name
+            FROM HistoricalFigure hf
+            JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
+            JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
+            WHERE hf.FigureID = :figureID`,
+            { figureID }
+        );
+
+        return result.rows;
+    }).catch(() => {   
+        return false;
+    });
+}
+
+async function getFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT *
+            FROM HistoricalFigure hf
+            WHERE hf.FigureID = :figureID`,
+            { figureID }
+        );
+
+        return result.rows;
+    }).catch(() => {   
+        return false;
+    });
+}
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
     initiateDemotable, 
     insertDemotable, 
     updateNameDemotable, 
-    countDemotable
+    countDemotable,
+    updateHistoricalFigure,
+    getArtifactsByFigure,
+    getFigure
 };

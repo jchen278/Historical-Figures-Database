@@ -192,8 +192,7 @@ async function getArtifactsByFigure(figureID) {
             FROM HistoricalFigure hf
             JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
             JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
-            WHERE hf.FigureID = :figureID`,
-            { figureID }
+            WHERE hf.FigureID = ${figureID}`
         );
 
         return result.rows;

@@ -142,11 +142,139 @@ async function countDemotable() {
     });
 }
 
+<<<<<<< HEAD
+
+async function lineageSelfJoin() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            'SELECT m.Name AS Mentor, a.Name as Apprentice FROM Mentored r JOIN HistoricalFigure m ON r.mentorID = m.figureID JOIN HistoricalFigure a ON a.ApprenticeID = a.figureID');
+        return result.rows[0][0];
+    }).catch(() => {
+        return -1;
+    });
+}
+
+
+// who is mentored by who
+async function lineageSelfJoin() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            'SELECT m.Name AS Mentor, a.Name as Apprentice FROM Mentored r JOIN HistoricalFigure m ON r.mentorID = m.figureID JOIN HistoricalFigure a ON a.ApprenticeID = a.figureID');
+        return result.rows[0][0];
+    }).catch(() => {
+        return -1;
+    });
+}
+
+
+async function importantMovements() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            'SELECT m.Name, COUNT(e.EventID) AS Total_Events FROM Movement m JOIN Event e ON m.movementID = e.movementID GROUP BY m.Name ORDER BY Total_Events DESC');
+        return result.rows[0][0];
+    }).catch(() => {
+        return -1;
+    });
+}
+
+
+async function geographicDistribution() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            'SELECT l.Name, l.City, l.Country FROM Event e JOIN LocatedAt l ON e.eventID = l.eventID GROUP BY l.Name, l.City, l.Country ORDER BY COUNT(l.eventID) DESC');
+        return result.rows[0][0];
+    }).catch(() => {
+        return -1;
+    });
+}
+
+
+
+
+
+module.exports = {
+    testOracleConnection,
+    fetchDemotableFromDb,
+    initiateDemotable,
+    insertDemotable,
+    updateNameDemotable,
+    countDemotable,
+    lineageSelfJoin,
+    importantMovements,
+    geographicDistribution
+=======
+async function updateHistoricalFigure(figure) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE HistoricalFigure
+            SET name = :name,
+                BirthDate = :BirthDate,
+                DeathDate = :DeathDate,
+                Lifespan = :Lifespan,
+                Ideology = :Ideology,
+                Occupation = :Occupation,
+                Nationality = :Nationality
+            WHERE figureID = :figureID`,
+            {
+                figureID: figure.figureID,
+                name: figure.name,
+                BirthDate: figure.BirthDate,
+                DeathDate: figure.DeathDate,
+                Lifespan: figure.Lifespan,
+                Ideology: figure.Ideology,
+                Occupation: figure.Occupation,
+                Nationality: figure.Nationality
+            },
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function getArtifactsByFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT hf.Name, a.Name
+            FROM HistoricalFigure hf
+            JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
+            JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
+            WHERE hf.FigureID = :figureID`,
+            { figureID }
+        );
+
+        return result.rows;
+    }).catch(() => {   
+        return false;
+    });
+}
+
+async function getFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT *
+            FROM HistoricalFigure hf
+            WHERE hf.FigureID = :figureID`,
+            { figureID }
+        );
+
+        return result.rows;
+    }).catch(() => {   
+        return false;
+    });
+}
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
     initiateDemotable, 
     insertDemotable, 
     updateNameDemotable, 
-    countDemotable
+    countDemotable,
+    updateHistoricalFigure,
+    getArtifactsByFigure,
+    getFigure
+>>>>>>> 7b231cd82d464cde2d7a0775f7a56eabc77a1e86
 };

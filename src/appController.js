@@ -64,11 +64,25 @@ router.get('/count-demotable', async (req, res) => {
     }
 });
 
+router.get('/figures', async (req, res) => {
+    const tableContent = await appService.fetchFiguresFromDb();
+    if (result === true) {
+        res.status(200).json({ success: true, figures: tableContent });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.post("/update-historical-figure", async (req, res) => {
     const updateResult = await appService.updateHistoricalFigure(req.body);
 
-    if (updateResult !== false) {
-        res.json({ success: true });
+    if (updateResult === req.body.figureID) {
+        res.status(422).json({ 
+            success: false,
+            message: `No figure with ID ${req.body.figureID}`
+        });
+    } else if (updateResult === true) {
+        res.status(204).json({ success: true });
     } else {
         res.status(500).json({ success: false });
     }
@@ -79,8 +93,20 @@ router.get("/artifacts-by-figure", async (req, res) => {
 
     const result = await appService.getArtifactsByFigure(figureID);
 
-    if (result === false) {
+    if (result === true) {
         res.status(200).json({ success: true, artifacts: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.get("/figures-in-selected-events", async (req, res) => {
+    const { eventIDs } = req.body;
+
+    const result = await appService.figuresInSelectedEvents(eventIDs);
+
+    if (result === true) {
+        res.status(200).json({ success: true, figures: result });
     } else {
         res.status(500).json({ success: false });
     }

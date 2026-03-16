@@ -85,14 +85,9 @@ async function fetchDemotableFromDb() {
     });
 }
 
+
 async function initiateDemotable() {
     return await withOracleDB(async (connection) => {
-        try {
-            await connection.execute(`DROP TABLE DEMOTABLE`);
-        } catch(err) {
-            console.log('Table might not exist, proceeding to create...');
-        }
-
         const result = await connection.execute(`
             CREATE TABLE DEMOTABLE (
                 id NUMBER PRIMARY KEY,
@@ -142,6 +137,92 @@ async function countDemotable() {
     });
 }
 
+async function fetchFigures() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM HISTORICALFIGURE');
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function fetchFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT *
+            FROM HistoricalFigure hf
+            WHERE hf.FigureID = ${figureID}`
+        );
+
+        return result.rows;
+    }).catch(() => {   
+        return false;
+    });
+}
+
+async function updateHistoricalFigure(figure) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE HistoricalFigure
+            SET name = ${figure.name},
+                BirthDate = ${figure.BirthDate},
+                DeathDate = ${figure.DeathDate},
+                Lifespan = ${figure.Lifespan},
+                Ideology = ${figure.Ideology},
+                Occupation = ${figure.Occupation},
+                Nationality = ${figure.Nationality}
+            WHERE figureID = ${figure.figureID}`,
+            { autoCommit: true }
+        );
+
+        if (result.rowsAffected && result.rowsAffected == 1) {
+            return true;
+        } else {
+            return figure.figureID;
+        }
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function getArtifactsByFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT hf.Name, a.Name
+            FROM HistoricalFigure hf
+            JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
+            JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
+            WHERE hf.FigureID = :figureID`,
+            { figureID }
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function figuresInSelectedEvents(eventIDs) {
+    return await withOracleDB(async (connection) => {
+
+        const result = await connection.execute(
+            `SELECT hf.FigureID, hf.Name
+             FROM HistoricalFigure hf
+             WHERE NOT EXISTS (SELECT e.EventID
+                               FROM Event e
+                               WHERE EventID IN (${eventIDs.join(',')})
+                               MINUS (SELECT p.EventID
+                                      FROM ParticipatedIn p
+                                      WHERE p.FigureID = hf.FigureID))`,
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
+
 // who is mentored by who
 async function lineageSelfJoin() {
     return await withOracleDB(async (connection) => {
@@ -173,70 +254,6 @@ async function geographicDistribution() {
     });
 }
 
-async function updateHistoricalFigure(figure) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `UPDATE HistoricalFigure
-            SET name = :name,
-                BirthDate = :BirthDate,
-                DeathDate = :DeathDate,
-                Lifespan = :Lifespan,
-                Ideology = :Ideology,
-                Occupation = :Occupation,
-                Nationality = :Nationality
-            WHERE figureID = :figureID`,
-            {
-                figureID: figure.figureID,
-                name: figure.name,
-                BirthDate: figure.BirthDate,
-                DeathDate: figure.DeathDate,
-                Lifespan: figure.Lifespan,
-                Ideology: figure.Ideology,
-                Occupation: figure.Occupation,
-                Nationality: figure.Nationality
-            },
-            { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
-    });
-}
-
-async function getArtifactsByFigure(figureID) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `SELECT hf.Name, a.Name
-            FROM HistoricalFigure hf
-            JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
-            JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
-            WHERE hf.FigureID = :figureID`,
-            { figureID }
-        );
-
-        return result.rows;
-    }).catch(() => {
-        return false;
-    });
-}
-
-async function getFigure(figureID) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `SELECT *
-            FROM HistoricalFigure hf
-            WHERE hf.FigureID = :figureID`,
-            { figureID }
-        );
-
-        return result.rows;
-    }).catch(() => {   
-        return false;
-    });
-}
-
-
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
@@ -244,10 +261,12 @@ module.exports = {
     insertDemotable,
     updateNameDemotable,
     countDemotable,
-    lineageSelfJoin,
-    importantMovements,
-    geographicDistribution,
+    fetchFigures,
+    fetchFigure,
     updateHistoricalFigure,
     getArtifactsByFigure,
-    getFigure
+    figuresInSelectedEvents,
+    lineageSelfJoin,
+    importantMovements,
+    geographicDistribution
 };

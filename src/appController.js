@@ -64,5 +64,27 @@ router.get('/count-demotable', async (req, res) => {
     }
 });
 
+router.post("/update-historical-figure", async (req, res) => {
+    const updateResult = await appService.updateHistoricalFigure(req.body);
+
+    if (updateResult !== false) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.get("/artifacts-by-figure", async (req, res) => {
+    const { figureID } = req.body;
+
+    const result = await appService.getArtifactsByFigure(figureID);
+
+    if (result === false) {
+        res.status(200).json({ success: true, artifacts: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 module.exports = router;

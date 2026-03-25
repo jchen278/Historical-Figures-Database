@@ -155,7 +155,7 @@ async function fetchFigure(figureID) {
         );
 
         return result.rows;
-    }).catch(() => {   
+    }).catch(() => {
         return false;
     });
 }

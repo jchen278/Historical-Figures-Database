@@ -113,4 +113,38 @@ router.get("/figures-in-selected-events", async (req, res) => {
 });
 
 
+router.get("/lineage-self-join", async (req, res) => {
+    const { figureID } = req.body;
+    const result = await appService.lineageSelfJoin(figureID);
+
+    if (result === true) {
+        res.status(200).json({ success: true, figures: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+
+router.get("/important-movements", async (req, res) => {
+    const result = await appService.importantMovements();
+
+    if (result === true) {
+        res.status(200).json({ success: true, figures: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+
+router.get("/geographical-distribution", async (req, res) => {
+    const result = await appService.geographicDistribution();
+
+    if (result === true) {
+        res.status(200).json({ success: true, figures: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+
 module.exports = router;

@@ -185,6 +185,20 @@ async function updateHistoricalFigure(figure) {
     });
 }
 
+async function deleteHistoricalFigure(figureID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM HistoricalFigure WHERE FigureID = :id`,
+            [figureID],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch((err) => {
+        return false;
+    });
+}
+
 async function getArtifactsByFigure(figureID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -263,6 +277,7 @@ module.exports = {
     fetchFigures,
     fetchFigure,
     updateHistoricalFigure,
+    deleteHistoricalFigure,
     getArtifactsByFigure,
     figuresInSelectedEvents,
     lineageSelfJoin,

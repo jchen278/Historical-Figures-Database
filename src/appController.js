@@ -65,7 +65,7 @@ router.get('/count-demotable', async (req, res) => {
 });
 
 router.get('/figures', async (req, res) => {
-    const tableContent = await appService.fetchFiguresFromDb();
+    const tableContent = await appService.fetchFigures();
     if (result === true) {
         res.status(200).json({ success: true, figures: tableContent });
     } else {

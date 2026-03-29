@@ -88,6 +88,22 @@ router.post("/update-historical-figure", async (req, res) => {
     }
 });
 
+router.post("/delete-historical-figure", async (req, res) => {
+    const { figureID } = req.body;
+    const deleteResult = await appService.deleteHistoricalFigure(figureID);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/filter-figures", async (req, res) => {
+    const { filters } = req.body; 
+    const data = await dbService.selectFiguresDynamic(filters);
+    res.json({ data });
+});
+
 router.get("/artifacts-by-figure", async (req, res) => {
     const { figureID } = req.body;
 

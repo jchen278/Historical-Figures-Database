@@ -199,6 +199,29 @@ async function deleteHistoricalFigure(figureID) {
     });
 }
 
+async function selectFiguresDynamic(filters) {
+    return await withOracleDB(async (connection) => {
+        let queryString = `SELECT * FROM HistoricalFigure`;
+        let bindVars = {};
+
+        if (filters && filters.length > 0) {
+            queryString += ` WHERE `;
+            
+            filters.forEach((filter, index) => {
+                const paramName = `val${index}`;
+                const logicGate = index === 0 ? "" : ` ${filter.logic} `;
+                
+                queryString += `${logicGate}${filter.field} ${filter.operator} :${paramName}`;
+                
+                bindVars[paramName] = filter.value;
+            });
+        }
+
+        const result = await connection.execute(queryString, bindVars);
+        return result.rows;
+    });
+}
+
 async function getArtifactsByFigure(figureID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(

@@ -94,14 +94,8 @@ router.get('/figure/:id', async (req, res) => {
 
 router.post("/update-historical-figure", async (req, res) => {
     const updateResult = await appService.updateHistoricalFigure(req.body);
-
-    if (await appService.fetchFigure(req.body.figureID) === false) {
-        res.status(422).json({ 
-            success: false,
-            message: `No figure with ID ${req.body.figureID}`
-        });
-    } else if (updateResult !== false) {
-        res.status(204).json({ success: true });
+    if (updateResult !== false) {
+        res.sendStatus(204);
     } else {
         res.status(500).json({ success: false });
     }

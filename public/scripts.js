@@ -117,26 +117,30 @@ async function fetchAndDisplayUsers() {
 async function updateFigure(event) {
     event.preventDefault();
 
-    const idValue = document.getElementById('insertId').value;
+    const idValue = document.getElementById('updateId').value;
 
-    const exists = await fetch(`/figure/${idValue}`, {
+    const existsResponse = await fetch(`/figure/${idValue}`, {
         method: 'GET'
     });
 
     const messageElement = document.getElementById('updateResultMsg');
 
-    if (exists.status === 404) {
+    if (existsResponse.status === 404) {
         messageElement.textContent = "Invalid figureID!";
         return;
     }
 
-    const nameValue = document.getElementById('insertName').value || exists.figure[1];
-    const birthValue = document.getElementById('insertBirth').value || exists.figure[2];
-    const deathValue = document.getElementById('insertDeath').value || exists.figure[3];
-    const lifeSpanValue = document.getElementById('insertLifeSpan').value || exists.figure[4];
-    const ideologyValue = document.getElementById('insertIdeology').value || exists.figure[5];
-    const occupationValue = document.getElementById('insertOccupation').value || exists.figure[6];
-    const nationalityValue = document.getElementById('insertNationality').value || exists.figure[7];
+    const exists = await existsResponse.json();
+
+    const nameValue = document.getElementById('updateName').value || exists.figure[1];
+    const birthValue = document.getElementById('updateBirth').value || exists.figure[2];
+    const deathValue = document.getElementById('updateDeath').value || exists.figure[3];
+    const birthDate = new Date(birthValue).toISOString().slice(0, 10);
+    const deathDate = new Date(deathValue).toISOString().slice(0, 10);
+    const lifeSpanValue = document.getElementById('updateLifeSpan').value || exists.figure[4];
+    const ideologyValue = document.getElementById('updateIdeology').value || exists.figure[5];
+    const occupationValue = document.getElementById('updateOccupation').value || exists.figure[6];
+    const nationalityValue = document.getElementById('updateNationality').value || exists.figure[7];
 
     const response = await fetch('/update-historical-figure', {
         method: 'POST',
@@ -146,8 +150,8 @@ async function updateFigure(event) {
         body: JSON.stringify({
             figureID: idValue,
             name: nameValue,
-            birthDate: birthValue,
-            deathDate: deathValue,
+            birthDate,
+            deathDate,
             lifeSpan: lifeSpanValue,
             ideology: ideologyValue,
             occupation: occupationValue,
@@ -155,9 +159,7 @@ async function updateFigure(event) {
         })
     });
 
-    const responseData = await response.json();
-
-    if (responseData.success) {
+    if (response.status === 204) {
         messageElement.textContent = "figure updated successfully!";
         fetchTableData();
     } else {
@@ -298,18 +300,18 @@ window.onload = async function() {
     await checkDbConnection();
     const path = window.location.pathname;
 
-    if(path.endsWith("index.html")) {
+    if (path === "/" || path === "/index.html") {
         await fetchTableData();
         //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
         //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
         document.getElementById("updateForm").addEventListener("submit", updateFigure);
     }
 
-    if(path.endsWith("queries.html")) {
+    if(path === "/queries.html") {
         document.getElementById("artifactByFigure").addEventListener("submit", artifactByFigure);
     }
 
-    if (path.endsWith("analytics.html")) {
+    if (path === "/analytics.html") {
         await populateEvents();
         document.getElementById("getFigures").addEventListener("click", figuresInEvents);
     }

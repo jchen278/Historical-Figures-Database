@@ -172,23 +172,29 @@ async function fetchFigure(figureID) {
 async function updateHistoricalFigure(figure) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `UPDATE HistoricalFigure
-            SET name = ${figure.name},
-                BirthDate = ${figure.birthDate},
-                DeathDate = ${figure.deathDate},
-                Lifespan = ${figure.lifeSpan},
-                Ideology = ${figure.ideology},
-                Occupation = ${figure.occupation},
-                Nationality = ${figure.nationality}
-            WHERE figureID = ${figure.figureID}`,
-            { autoCommit: true }
-        );
+        `UPDATE HistoricalFigure
+        SET name = :name,
+        BirthDate = TO_DATE(:birthDate, 'YYYY-MM-DD'),
+        DeathDate = TO_DATE(:deathDate, 'YYYY-MM-DD'),
+        Lifespan = :lifeSpan,
+        Ideology = :ideology,
+        Occupation = :occupation,
+        Nationality = :nationality
+        WHERE figureID = :id`,
+        {
+            name: figure.name,
+            birthDate: figure.birthDate,
+            deathDate: figure.deathDate,
+            lifeSpan: figure.lifeSpan,
+            ideology: figure.ideology,
+            occupation: figure.occupation,
+            nationality: figure.nationality,
+            id: figure.figureID
+        },
+        { autoCommit: true }
+    );
 
-        if (result.rowsAffected && result.rowsAffected == 1) {
-            return true;
-        } else {
-            return figure.figureID;
-        }
+        return result.rowsAffected && result.rowsAffected == 1
     }).catch(() => {
         return false;
     });

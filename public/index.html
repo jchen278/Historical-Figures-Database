@@ -11,6 +11,14 @@
     <title>Database Application</title>
 </head>
 <body>
+    
+    <!-- Navigation bar -->
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="queries.html">Queries</a> |
+        <a href="analytics.html">Analytics</a>
+    </nav>
+    
     <!-- ===================================================================================== -->
     <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
@@ -27,7 +35,7 @@
     <!-- FigureTable. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>FigureTable</h2>
-    <table id="demotable" border="1">
+    <table id="figureTable" border="1">
         <thead>
             <tr>
                 <!--Table head, need to be adjusted accordingly to align with your own.-->
@@ -51,10 +59,10 @@
     <p>Fill in all required fields to insert a new figure.</p>
     <form id="insertForm">
         FigureID: <input type="number" id="insertId" placeholder="Enter ID" required> <t>(required)</t> <br><br>
-        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100"> <br><br>
-        BirthDate: <input type="date" id="insertBirth" placeholder="Enter BirthDate"> <br><br>
-        DeathDate: <input type="date" id="insertDeath" placeholder="Enter DeathDate"> <br><br>
-        Lifespan: <input type="number" id="insertLifeSpan" placeholder="Enter Lifespan"> <br><br>
+        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100" required> <t>(required)</t> <br><br>
+        BirthDate: <input type="date" id="insertBirth" placeholder="Enter BirthDate" required> <t>(required)</t> <br><br>
+        DeathDate: <input type="date" id="insertDeath" placeholder="Enter DeathDate" required> <t>(required)</t> <br><br>
+        Lifespan: <input type="number" id="insertLifeSpan" placeholder="Enter Lifespan" required> <t>(required)</t> <br><br>
         Ideology: <input type="text" id="insertIdeology" placeholder="Enter Ideology" maxlength="100"> <br><br>
         Occupation: <input type="text" id="insertOccupation" placeholder="Enter Occupation" maxlength="100"> <br><br>
         Nationality: <input type="text" id="insertNationality" placeholder="Enter Nationality" maxlength="100"> <br><br>
@@ -67,13 +75,13 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Update Figure</h2>
-    <p>Enter FigureID and only the fields you want to update.</p>
+    <p>Enter figureID and only the fields you want to update.</p>
     <form id="updateForm">
-        FigureID: <input type="number" id="updateId" placeholder="Enter ID" required> <t>(required)</t> <br><br>
-        Name: <input type="text" id="updateName" placeholder="Enter Name" maxlength="100" required> <t>(required)</t> <br><br>
-        BirthDate: <input type="date" id="updateBirth" placeholder="Enter BirthDate" required> <t>(required)</t> <br><br>
-        DeathDate: <input type="date" id="updateDeath" placeholder="Enter DeathDate" required> <t>(required)</t> <br><br>
-        Lifespan: <input type="number" id="updateLifeSpan" placeholder="Enter Lifespan" required> <t>(required)</t> <br><br>
+        FigureID: <input type="number" id="updateId" placeholder="Enter ID" required> <t>(required)</t><br><br>
+        Name: <input type="text" id="updateName" placeholder="Enter Name" maxlength="100"> <br><br>
+        BirthDate: <input type="date" id="updateBirth" placeholder="Enter BirthDate"> <br><br>
+        DeathDate: <input type="date" id="updateDeath" placeholder="Enter DeathDate"> <br><br>
+        Lifespan: <input type="number" id="updateLifeSpan" placeholder="Enter Lifespan"> <br><br>
         Ideology: <input type="text" id="updateIdeology" placeholder="Enter Ideology" maxlength="100"> <br><br>
         Occupation: <input type="text" id="updateOccupation" placeholder="Enter Occupation" maxlength="100"> <br><br>
         Nationality: <input type="text" id="updateNationality" placeholder="Enter Nationality" maxlength="100"> <br><br>
@@ -95,15 +103,6 @@
     <!-- A placeholder to display messages related to the delete operation. -->
     <div id="deleteResultMsg"></div>
 
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2>Count the Figures in FigureTable</h2>
-    <button id="countDemotable"> count </button> <br><br>
-    <!-- A placeholder to display the count result. -->
-    <div id="countResultMsg"></div> <br>
-
-    <!-- ===================================================================================== -->
-    <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
     <script src="scripts.js"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@ async function checkDbConnection() {
 
 // Fetches data from the demotable and displays it.
 async function fetchAndDisplayUsers() {
-    const tableElement = document.getElementById('demotable');
+    const tableElement = document.getElementById('figureTable');
     const tableBody = tableElement.querySelector('tbody');
 
     const response = await fetch('/figures', {
@@ -53,9 +53,9 @@ async function fetchAndDisplayUsers() {
         tableBody.innerHTML = '';
     }
 
-    demotableContent.forEach(user => {
+    demotableContent.forEach(figure => {
         const row = tableBody.insertRow();
-        user.forEach((field, index) => {
+        figure.forEach((field, index) => {
             const cell = row.insertCell(index);
             cell.textContent = field;
         });
@@ -113,68 +113,210 @@ async function fetchAndDisplayUsers() {
 //     }
 // }
 
-// Updates names in the demotable.
-// async function updateNameDemotable(event) {
-//     event.preventDefault();
+// Updates data of Figure.
+async function updateFigure(event) {
+    event.preventDefault();
 
-//     const oldNameValue = document.getElementById('updateOldName').value;
-//     const newNameValue = document.getElementById('updateNewName').value;
+    const idValue = document.getElementById('insertId').value;
 
-//     const response = await fetch('/update-name-demotable', {
-//         method: 'POST',
-//         headers: {
-//             'Content-Type': 'application/json'
-//         },
-//         body: JSON.stringify({
-//             oldName: oldNameValue,
-//             newName: newNameValue
-//         })
-//     });
+    const exists = await fetch(`/figure/${idValue}`, {
+        method: 'GET'
+    });
 
-//     const responseData = await response.json();
-//     const messageElement = document.getElementById('updateNameResultMsg');
+    const messageElement = document.getElementById('updateResultMsg');
 
-//     if (responseData.success) {
-//         messageElement.textContent = "Name updated successfully!";
-//         fetchTableData();
-//     } else {
-//         messageElement.textContent = "Error updating name!";
-//     }
-// }
+    if (exists.status === 404) {
+        messageElement.textContent = "Invalid figureID!";
+        return;
+    }
 
-// Counts rows in the demotable.
-// Modify the function accordingly if using different aggregate functions or procedures.
-async function countDemotable() {
-    const response = await fetch("/count-demotable", {
+    const nameValue = document.getElementById('insertName').value || exists.figure[1];
+    const birthValue = document.getElementById('insertBirth').value || exists.figure[2];
+    const deathValue = document.getElementById('insertDeath').value || exists.figure[3];
+    const lifeSpanValue = document.getElementById('insertLifeSpan').value || exists.figure[4];
+    const ideologyValue = document.getElementById('insertIdeology').value || exists.figure[5];
+    const occupationValue = document.getElementById('insertOccupation').value || exists.figure[6];
+    const nationalityValue = document.getElementById('insertNationality').value || exists.figure[7];
+
+    const response = await fetch('/update-historical-figure', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            figureID: idValue,
+            name: nameValue,
+            birthDate: birthValue,
+            deathDate: deathValue,
+            lifeSpan: lifeSpanValue,
+            ideology: ideologyValue,
+            occupation: occupationValue,
+            nationality: nationalityValue
+        })
+    });
+
+    const responseData = await response.json();
+
+    if (responseData.success) {
+        messageElement.textContent = "figure updated successfully!";
+        fetchTableData();
+    } else {
+        messageElement.textContent = "Error updating figure!";
+    }
+}
+
+// --------------------------------------------------------------
+
+
+// populates ArtifactByFigure table with artifacts by the selected figure
+async function artifactByFigure(event) {
+    event.preventDefault();
+
+    const idValue = document.getElementById('figureArtifactId').value;
+
+    const exists = await fetch(`/figure/${idValue}`, {
+        method: 'GET'
+    });
+
+    const messageElement = document.getElementById('artifactsResultMsg');
+
+    if (exists.status === 404) {
+        messageElement.textContent = "Invalid figureID!";
+        return;
+    }
+
+    const response = await fetch(`/artifacts-by-figure?figureID=${idValue}`, {
         method: 'GET'
     });
 
     const responseData = await response.json();
-    const messageElement = document.getElementById('countResultMsg');
+    const demotableContent = responseData.artifacts;
 
     if (responseData.success) {
-        const tupleCount = responseData.count;
-        messageElement.textContent = `The number of tuples in demotable: ${tupleCount}`;
+        const tableElement = document.getElementById('artifactTable');
+        const tableBody = tableElement.querySelector('tbody');
+
+         // Always clear old, already fetched data before new fetching process.
+        if (tableBody) {
+            tableBody.innerHTML = '';
+        }
+
+        demotableContent.forEach(artifact => {
+            const row = tableBody.insertRow();
+            artifact.forEach((field, index) => {
+                const cell = row.insertCell(index);
+                cell.textContent = field;
+            });
+        });
+
+        messageElement.textContent = "artifactes uploaded successfully!";
     } else {
-        alert("Error in count demotable!");
+        messageElement.textContent = "Error uploading artifactes!";
     }
 }
 
+// ---------------------------------------------------------------
+
+// populates the event selector with all events
+async function populateEvents() {
+    const response = await fetch('/events', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.events;
+
+    const dropdown = document.getElementById("figuresInEvents");
+
+    dropdown.innerHTML = '';
+
+    demotableContent.forEach(event => {
+        const option = document.createElement("option");
+        option.value = event[0];
+        option.textContent = `${event[0]} - ${event[1]}`;
+        dropdown.appendChild(option);
+    });
+}
+
+// gets figures that participated in all selected events
+async function figuresInEvents(event) {
+    event.preventDefault();
+
+    const dropdown = document.getElementById("figuresInEvents");
+    const selectedOptions = Array.from(dropdown.selectedOptions);
+    const selectedIds = selectedOptions.map(option => option.value);
+
+    let response;
+
+    if  (selectedIds.length === 0) {
+        response = await fetch(`/figures`, {
+            method: 'GET'
+        });
+    } else {
+        response = await fetch(`/figures-in-selected-events?eventIDs=${selectedIds.join(',')}`, {
+        method: 'GET'
+    });
+    }
+
+    const responseData = await response.json();
+    let demotableContent;
+    if  (selectedIds.length === 0) {
+        demotableContent = responseData.figures;
+    } else {
+        demotableContent = responseData.artifacts;
+    }
+
+    const messageElement = document.getElementById("figuresResultMsg");
+
+    if (responseData.success) {
+        const tableElement = document.getElementById('figureTable');
+        const tableBody = tableElement.querySelector('tbody');
+
+         // Always clear old, already fetched data before new fetching process.
+        if (tableBody) {
+            tableBody.innerHTML = '';
+        }
+
+        demotableContent.forEach(figure => {
+            const row = tableBody.insertRow();
+            figure.forEach((field, index) => {
+                const cell = row.insertCell(index);
+                cell.textContent = field;
+            });
+        });
+
+        messageElement.textContent = "figures uploaded successfully!";
+    } else {
+        messageElement.textContent = "Error uploading figures!";
+    }
+}  
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
-window.onload = function() {
-    checkDbConnection();
-    fetchTableData();
-    //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
-    //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-    //document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    //document.getElementById("countDemotable").addEventListener("click", countDemotable);
+window.onload = async function() {
+    await checkDbConnection();
+    const path = window.location.pathname;
+
+    if(path.endsWith("index.html")) {
+        await fetchTableData();
+        //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
+        //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
+        document.getElementById("updateForm").addEventListener("submit", updateFigure);
+    }
+
+    if(path.endsWith("queries.html")) {
+        document.getElementById("artifactByFigure").addEventListener("submit", artifactByFigure);
+    }
+
+    if (path.endsWith("analytics.html")) {
+        await populateEvents();
+        document.getElementById("getFigures").addEventListener("click", figuresInEvents);
+    }
 };
 
 // General function to refresh the displayed table data. 
 // You can invoke this after any table-modifying operation to keep consistency.
-function fetchTableData() {
-    fetchAndDisplayUsers();
+async function fetchTableData() {
+    await fetchAndDisplayUsers();
 }

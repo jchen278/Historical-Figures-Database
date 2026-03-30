@@ -146,6 +146,15 @@ async function fetchFigures() {
     });
 }
 
+async function fetchEvents() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Event');
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
 async function fetchFigure(figureID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -154,7 +163,7 @@ async function fetchFigure(figureID) {
             WHERE hf.FigureID = ${figureID}`
         );
 
-        return result.rows;
+        return result.rows[0];
     }).catch(() => {
         return false;
     });
@@ -165,12 +174,12 @@ async function updateHistoricalFigure(figure) {
         const result = await connection.execute(
             `UPDATE HistoricalFigure
             SET name = ${figure.name},
-                BirthDate = ${figure.BirthDate},
-                DeathDate = ${figure.DeathDate},
-                Lifespan = ${figure.Lifespan},
-                Ideology = ${figure.Ideology},
-                Occupation = ${figure.Occupation},
-                Nationality = ${figure.Nationality}
+                BirthDate = ${figure.birthDate},
+                DeathDate = ${figure.deathDate},
+                Lifespan = ${figure.lifeSpan},
+                Ideology = ${figure.ideology},
+                Occupation = ${figure.occupation},
+                Nationality = ${figure.nationality}
             WHERE figureID = ${figure.figureID}`,
             { autoCommit: true }
         );
@@ -225,11 +234,12 @@ async function selectFiguresDynamic(filters) {
 async function getArtifactsByFigure(figureID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT hf.Name, a.Name
-            FROM HistoricalFigure hf
-            JOIN CreatedBy cb ON hf.FigureID = cb.FigureID
-            JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
-            WHERE hf.FigureID = ${figureID}`
+            `SELECT hf.figureID, hf.name, a.artifactID, a.name, ra.City, ra.Country, ra.duration
+             FROM CreatedBy cb
+             JOIN HistoricalFigure hf ON cb.FigureID = hf.FigureID
+             JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
+             JOIN RestsAt ra ON cb.ArtifactID = ra.ArtifactID
+             WHERE cb.FigureID = ${figureID}`
         );
 
         return result.rows;
@@ -306,6 +316,7 @@ module.exports = {
     updateNameDemotable,
     countDemotable,
     fetchFigures,
+    fetchEvents,
     fetchFigure,
     updateHistoricalFigure,
     deleteHistoricalFigure,

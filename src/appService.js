@@ -270,6 +270,14 @@ async function lineageSelfJoin() {
     });
 }
 
+async function projectColumns(columns) {
+    return await withOracleDB(async (connection) => {
+        const columnString = columns.join(', ');
+        const result = await connection.execute(`SELECT ${columnString} FROM HistoricalFigure`);
+        return result.rows;
+    });
+}
+
 async function importantMovements() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -304,6 +312,7 @@ module.exports = {
     getArtifactsByFigure,
     figuresInSelectedEvents,
     lineageSelfJoin,
+    projectColumns,
     importantMovements,
     geographicDistribution
 };

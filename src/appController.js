@@ -100,7 +100,7 @@ router.post("/delete-historical-figure", async (req, res) => {
 
 router.post("/filter-figures", async (req, res) => {
     const { filters } = req.body; 
-    const data = await dbService.selectFiguresDynamic(filters);
+    const data = await appService.selectFiguresDynamic(filters);
     res.json({ data });
 });
 
@@ -140,6 +140,21 @@ router.get("/lineage-self-join", async (req, res) => {
     }
 });
 
+router.post("/project-columns", async (req, res) => {
+    const { columns } = req.body;
+    
+    if (!columns || columns.length === 0) {
+        return res.status(400).json({ success: false, message: "Please select at least one column." });
+    }
+
+    const data = await appService.projectColumns(columns);
+    
+    if (data) {
+        res.json({ success: true, data: data });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
 
 router.get("/important-movements", async (req, res) => {
     const result = await appService.importantMovements();

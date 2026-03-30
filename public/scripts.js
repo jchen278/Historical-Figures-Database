@@ -56,6 +56,10 @@ async function fetchAndDisplayUsers() {
     demotableContent.forEach(figure => {
         const row = tableBody.insertRow();
         figure.forEach((field, index) => {
+            if (index === 2 || index == 3) {
+                field = new Date(field).toISOString().slice(0, 10);
+            }
+            
             const cell = row.insertCell(index);
             cell.textContent = field;
         });
@@ -206,6 +210,12 @@ async function artifactByFigure(event) {
         demotableContent.forEach(artifact => {
             const row = tableBody.insertRow();
             artifact.forEach((field, index) => {
+                if (index === 4 || index === 5 || index === 6) {
+                    if (field === null) {
+                        field = "NA";
+                    }
+                }
+
                 const cell = row.insertCell(index);
                 cell.textContent = field;
             });

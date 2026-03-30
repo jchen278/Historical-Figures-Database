@@ -46,7 +46,7 @@ async function fetchAndDisplayUsers() {
     });
 
     const responseData = await response.json();
-    const demotableContent = responseData.data;
+    const demotableContent = responseData.figures;
 
     // Always clear old, already fetched data before new fetching process.
     if (tableBody) {
@@ -167,10 +167,10 @@ async function countDemotable() {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
-    document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
-    document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-    document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    document.getElementById("countDemotable").addEventListener("click", countDemotable);
+    //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
+    //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
+    //document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
+    //document.getElementById("countDemotable").addEventListener("click", countDemotable);
 };
 
 // General function to refresh the displayed table data. 

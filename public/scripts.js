@@ -241,11 +241,15 @@ async function populateEvents() {
     const dropdown = document.getElementById("figuresInEvents");
 
     dropdown.innerHTML = '';
+    const noEvent = document.createElement("option");
+    noEvent.value = "";
+    noEvent.textContent = "..."
+    dropdown.appendChild(noEvent);
 
     demotableContent.forEach(event => {
         const option = document.createElement("option");
-        option.value = event[0];
-        option.textContent = `${event[0]} - ${event[1]}`;
+        option.value = event[1];
+        option.textContent = `${event[1]} - ${event[2]}`;
         dropdown.appendChild(option);
     });
 }
@@ -256,7 +260,7 @@ async function figuresInEvents(event) {
 
     const dropdown = document.getElementById("figuresInEvents");
     const selectedOptions = Array.from(dropdown.selectedOptions);
-    const selectedIds = selectedOptions.map(option => option.value);
+    const selectedIds = selectedOptions.map(option => option.value).filter(id => id !== "");
 
     let response;
 
@@ -275,7 +279,7 @@ async function figuresInEvents(event) {
     if  (selectedIds.length === 0) {
         demotableContent = responseData.figures;
     } else {
-        demotableContent = responseData.artifacts;
+        demotableContent = responseData.figures;
     }
 
     const messageElement = document.getElementById("figuresResultMsg");
@@ -291,6 +295,7 @@ async function figuresInEvents(event) {
 
         demotableContent.forEach(figure => {
             const row = tableBody.insertRow();
+            figure.splice(2);
             figure.forEach((field, index) => {
                 const cell = row.insertCell(index);
                 cell.textContent = field;

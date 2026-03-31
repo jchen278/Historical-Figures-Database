@@ -261,10 +261,11 @@ async function selectFiguresDynamic(filters) {
 async function getArtifactsByFigure(figureID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT hf.FigureID, a.ArtifactID, hf.Name, a.Name, ra.City, ra.Country, ra.Duration
+            `SELECT hf.FigureID, a.ArtifactID, hf.Name, a.Name, ra.City, ra.Country, ra.Duration, ad.URL
              FROM CreatedBy cb
              JOIN HistoricalFigure hf ON cb.FigureID = hf.FigureID
              JOIN Artifact a ON cb.ArtifactID = a.ArtifactID
+             LEFT JOIN ArtifactData ad ON cb.ArtifactID = ad.ArtifactID
              LEFT JOIN RestsAt ra ON cb.ArtifactID = ra.ArtifactID
              WHERE cb.FigureID = ${figureID}`
         );

@@ -14,9 +14,9 @@
 
     <!-- Navigation bar -->
     <nav>
-        <a href="index.html">Home</a> |
-        <a href="queries.html">Queries</a> |
-        <a href="analytics.html">Analytics</a>
+        <a href="index.html">Events</a> |
+        <a href="queries.html">Selection/Projection/Join</a> |
+        <a href="analytics.html">Hardcoded</a>
     </nav>
     
     <!-- ===================================================================================== -->
@@ -33,27 +33,20 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Selection Query</h2>
-    <p>Enter figureID to select a specific figure</p>
-    <form id="figureSelection">
-        FigureID: <input type="number" id="figureId" placeholder="Enter ID" required> <t>(required)</t><br><br>
-        <button type="submit">Get Figure</button>
-    </form>
 
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Projection Query</h2>
-    <p>Enter the columns that you would like to retrieve</p>
-    <form id="projectColumns">
-        Columns: <input type="text" id="columns" placeholder="Enter columns separated by commas" required> <t>(required)</t><br><br>
-        <button type="submit">Get Data</button>
-    </form>
 
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Artifacts By A Figure</h2>
     <p>Enter figureID of figure whose artifacts are of interest</p>
     <form id="artifactByFigure">
-        FigureID: <input type="number" id="figureArtifactId" placeholder="Enter ID" required> <t>(required)</t><br><br>
+        Figure: 
+    <select id="figureArtifactId" required>
+        <option value="">Select a figure...</option>
+    </select>
         <button type="submit">Get Artifacts</button>
     </form>
     <!-- A placeholder to display messages related to the insert operation. -->
@@ -72,6 +65,7 @@
                 <th>City</th>
                 <th>Location</th>
                 <th>Duration</th>
+                <th>DataURL</th>
             </tr>
         </thead>
         <tbody>

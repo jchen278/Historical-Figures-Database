@@ -82,6 +82,15 @@ router.get('/events', async (req, res) => {
     }
 });
 
+router.get('/event/:id', async (req, res) => {
+    const result = await appService.fetchEvent(req.params.id);
+    if (result !== false) {
+        res.status(200).json({ success: true, event: result });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 
 router.get('/figure/:id', async (req, res) => {
     const result = await appService.fetchFigure(req.params.id);
@@ -92,8 +101,8 @@ router.get('/figure/:id', async (req, res) => {
     }
 });
 
-router.post("/update-historical-figure", async (req, res) => {
-    const updateResult = await appService.updateHistoricalFigure(req.body);
+router.post("/update-event", async (req, res) => {
+    const updateResult = await appService.updateEvent(req.body);
     if (updateResult !== false) {
         res.sendStatus(204);
     } else {

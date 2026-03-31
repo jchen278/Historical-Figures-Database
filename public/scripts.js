@@ -41,22 +41,22 @@ async function fetchAndDisplayUsers() {
     const tableElement = document.getElementById('figureTable');
     const tableBody = tableElement.querySelector('tbody');
 
-    const response = await fetch('/figures', {
+    const response = await fetch('/events', {
         method: 'GET'
     });
 
     const responseData = await response.json();
-    const demotableContent = responseData.figures;
+    const demotableContent = responseData.events;
 
     // Always clear old, already fetched data before new fetching process.
     if (tableBody) {
         tableBody.innerHTML = '';
     }
 
-    demotableContent.forEach(figure => {
+    demotableContent.forEach(event => {
         const row = tableBody.insertRow();
-        figure.forEach((field, index) => {
-            if (index === 2 || index == 3) {
+        event.forEach((field, index) => {
+            if (index === 4 || index == 5) {
                 field = new Date(field).toISOString().slice(0, 10);
             }
             
@@ -117,57 +117,55 @@ async function fetchAndDisplayUsers() {
 //     }
 // }
 
-// Updates data of Figure.
-async function updateFigure(event) {
+// Updates data of Event.
+async function updateEvent(event) {
     event.preventDefault();
 
     const idValue = document.getElementById('updateId').value;
 
-    const existsResponse = await fetch(`/figure/${idValue}`, {
+    const existsResponse = await fetch(`/event/${idValue}`, {
         method: 'GET'
     });
 
     const messageElement = document.getElementById('updateResultMsg');
 
     if (existsResponse.status === 404) {
-        messageElement.textContent = "Invalid figureID!";
+        messageElement.textContent = "Invalid eventID!";
         return;
     }
 
     const exists = await existsResponse.json();
 
-    const nameValue = document.getElementById('updateName').value || exists.figure[1];
-    const birthValue = document.getElementById('updateBirth').value || exists.figure[2];
-    const deathValue = document.getElementById('updateDeath').value || exists.figure[3];
-    const birthDate = new Date(birthValue).toISOString().slice(0, 10);
-    const deathDate = new Date(deathValue).toISOString().slice(0, 10);
-    const lifeSpanValue = document.getElementById('updateLifeSpan').value || exists.figure[4];
-    const ideologyValue = document.getElementById('updateIdeology').value || exists.figure[5];
-    const occupationValue = document.getElementById('updateOccupation').value || exists.figure[6];
-    const nationalityValue = document.getElementById('updateNationality').value || exists.figure[7];
+    const movementValue = document.getElementById('updateMovementId').value || exists.event[0];
+    const nameValue = document.getElementById('updateName').value || exists.event[2];
+    const typeValue = document.getElementById('updateType').value || exists.event[3];
+    const birthValue = document.getElementById('updateBirth').value || exists.event[4];
+    const deathValue = document.getElementById('updateDeath').value || exists.event[5];
+    const startDate = new Date(birthValue).toISOString().slice(0, 10);
+    const endDate = new Date(deathValue).toISOString().slice(0, 10);
+    const lifeSpanValue = document.getElementById('updateDuration').value || exists.event[6];
 
-    const response = await fetch('/update-historical-figure', {
+    const response = await fetch('/update-event', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            figureID: idValue,
+            movementID: movementValue,
+            eventID: idValue,
             name: nameValue,
-            birthDate,
-            deathDate,
-            lifeSpan: lifeSpanValue,
-            ideology: ideologyValue,
-            occupation: occupationValue,
-            nationality: nationalityValue
+            type: typeValue,
+            startDate,
+            endDate,
+            duration: lifeSpanValue
         })
     });
 
     if (response.status === 204) {
-        messageElement.textContent = "figure updated successfully!";
+        messageElement.textContent = "event updated successfully!";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error updating figure!";
+        messageElement.textContent = "Error updating event!";
     }
 }
 
@@ -319,7 +317,7 @@ window.onload = async function() {
         await fetchTableData();
         //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
         //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-        document.getElementById("updateForm").addEventListener("submit", updateFigure);
+        document.getElementById("updateForm").addEventListener("submit", updateEvent);
     }
 
     if(path === "/queries.html") {

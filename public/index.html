@@ -34,19 +34,18 @@
 
     <!-- FigureTable. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>FigureTable</h2>
+    <h2>EventTable</h2>
     <table id="figureTable" border="1">
         <thead>
             <tr>
                 <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>FigureID</th>
+                <th>MovementID</th>
+                <th>EventID</th>
                 <th>Name</th>
-                <th>BirthDate</th>
-                <th>DeathDate</th>
-                <th>Lifespan</th>
-                <th>Ideology</th>
-                <th>Occupation</th>
-                <th>Nationality</th>
+                <th>Type</th>
+                <th>StartDate</th>
+                <th>EndDate</th>
+                <th>Duration</th>
             </tr>
         </thead>
         <tbody>
@@ -74,17 +73,16 @@
     
     <br><hr><br> <!-- ========================================================================= -->
 
-    <h2>Update Figure</h2>
-    <p>Enter figureID and only the fields you want to update.</p>
+    <h2>Update Event</h2>
+    <p>Enter eventID and only the fields you want to update.</p>
     <form id="updateForm">
-        FigureID: <input type="number" id="updateId" placeholder="Enter ID" required> <t>(required)</t><br><br>
+        EventID: <input type="number" id="updateId" placeholder="Enter EventID" required> <t>(required)</t><br><br>
+        MovementID: <input type="number" id="updateMovementId" placeholder="Enter MovementID"> <br><br>
         Name: <input type="text" id="updateName" placeholder="Enter Name" maxlength="100"> <br><br>
-        BirthDate: <input type="date" id="updateBirth" placeholder="Enter BirthDate"> <br><br>
-        DeathDate: <input type="date" id="updateDeath" placeholder="Enter DeathDate"> <br><br>
-        Lifespan: <input type="number" id="updateLifeSpan" placeholder="Enter Lifespan"> <br><br>
-        Ideology: <input type="text" id="updateIdeology" placeholder="Enter Ideology" maxlength="100"> <br><br>
-        Occupation: <input type="text" id="updateOccupation" placeholder="Enter Occupation" maxlength="100"> <br><br>
-        Nationality: <input type="text" id="updateNationality" placeholder="Enter Nationality" maxlength="100"> <br><br>
+        Type: <input type="text" id="updateType" placeholder="Enter Type" maxlength="50"> <br><br>
+        StartDate: <input type="date" id="updateBirth" placeholder="Enter StartDate"> <br><br>
+        EndDate: <input type="date" id="updateDeath" placeholder="Enter EndDate"> <br><br>
+        Duration: <input type="text" id="updateDuration" placeholder="Enter Duration" maxlength="20"> <br><br>
 
         <button type="submit">Update</button>
     </form>

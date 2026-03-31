@@ -169,27 +169,40 @@ async function fetchFigure(figureID) {
     });
 }
 
-async function updateHistoricalFigure(figure) {
+async function fetchEvent(eventID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-        `UPDATE HistoricalFigure
-        SET name = :name,
-        BirthDate = TO_DATE(:birthDate, 'YYYY-MM-DD'),
-        DeathDate = TO_DATE(:deathDate, 'YYYY-MM-DD'),
-        Lifespan = :lifeSpan,
-        Ideology = :ideology,
-        Occupation = :occupation,
-        Nationality = :nationality
-        WHERE figureID = :id`,
+            `SELECT *
+            FROM Event e
+            WHERE e.EventID = ${eventID}`
+        );
+
+        return result.rows[0];
+    }).catch(() => {
+        return false;
+    });
+}
+
+//Oracle does not support ON UPDATE (foreign keys should be updated, we did not)
+async function updateEvent(event) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+        `UPDATE Event
+        SET MovementID = :movementID,
+        Name = :name,
+        Type = :type,
+        StartDate = TO_DATE(:startDate, 'YYYY-MM-DD'),
+        EndDate = TO_DATE(:endDate, 'YYYY-MM-DD'),
+        Duration = :duration
+        WHERE EventID = :id`,
         {
-            name: figure.name,
-            birthDate: figure.birthDate,
-            deathDate: figure.deathDate,
-            lifeSpan: figure.lifeSpan,
-            ideology: figure.ideology,
-            occupation: figure.occupation,
-            nationality: figure.nationality,
-            id: figure.figureID
+            movementID: event.movementID,
+            name: event.name,
+            type: event.type,
+            startDate: event.startDate,
+            endDate: event.endDate,
+            duration: event.duration,
+            id: event.eventID
         },
         { autoCommit: true }
     );
@@ -326,7 +339,8 @@ module.exports = {
     fetchFigures,
     fetchEvents,
     fetchFigure,
-    updateHistoricalFigure,
+    fetchEvent,
+    updateEvent,
     deleteHistoricalFigure,
     getArtifactsByFigure,
     figuresInSelectedEvents,

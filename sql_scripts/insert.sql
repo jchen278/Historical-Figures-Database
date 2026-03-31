@@ -1,11 +1,13 @@
--- Insert statements values are not informationally accurate and are just for testing purposes.
+-- Insert statements values are not all informationally accurate and are just for testing purposes.
 
---- Historical Figures ---
-INSERT INTO HistoricalFigure VALUES (1, 'Isaac Newton', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
-INSERT INTO HistoricalFigure VALUES (2, 'Albert Einstein', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
-INSERT INTO HistoricalFigure VALUES (3, 'Thomas Edison', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
-INSERT INTO HistoricalFigure VALUES (4, 'Leonardo da Vinci', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
-INSERT INTO HistoricalFigure VALUES (5, 'William Shakespeare', DATE '1900-01-01', DATE '1970-02-02', 70, null, null, null);
+INSERT INTO HistoricalFigure VALUES (1, 'Isaac Newton', DATE '1642-12-25', DATE '1727-03-20', 84, 'Natural Philosophy', 'Physicist', 'English');
+INSERT INTO HistoricalFigure VALUES (2, 'Albert Einstein', DATE '1879-03-14', DATE '1955-04-18', 76, 'Socialism', 'Theoretical Physicist', 'German');
+INSERT INTO HistoricalFigure VALUES (3, 'Thomas Edison', DATE '1847-02-11', DATE '1931-10-18', 84, 'Empiricism', 'Inventor', 'American');
+INSERT INTO HistoricalFigure VALUES (4, 'Leonardo da Vinci', DATE '1452-04-15', DATE '1519-05-02', 67, 'Humanism', 'Polymath', 'Italian');
+INSERT INTO HistoricalFigure VALUES (5, 'William Shakespeare', DATE '1564-04-26', DATE '1616-04-23', 51, 'English Renaissance', 'Playwright', 'English');
+INSERT INTO HistoricalFigure VALUES (6, 'Marie Curie', DATE '1867-11-07', DATE '1934-07-04', 66, 'Scientific Method', 'Physicist', 'Polish');
+INSERT INTO HistoricalFigure VALUES (7, 'Nikola Tesla', DATE '1856-07-10', DATE '1943-01-07', 86, 'Innovation', 'Inventor', 'Serbian-American');
+INSERT INTO HistoricalFigure VALUES (8, 'Galileo Galilei', DATE '1564-02-15', DATE '1642-01-08', 77, 'Heliocentrism', 'Astronomer', 'Italian');
 
 --- Movements ---
 INSERT INTO Movement VALUES (1, 'Scientific Revolution', 'Intellectual', DATE '1760-01-01', DATE '1980-12-31', '220 years');
@@ -13,6 +15,8 @@ INSERT INTO Movement VALUES (2, 'Modern Physics', 'Intellectual', DATE '1760-01-
 INSERT INTO Movement VALUES (3, 'Industrial Revolution', 'Technological', DATE '1760-01-01', DATE '1980-12-31', '220 years');
 INSERT INTO Movement VALUES (4, 'Renaissance', 'Artistic', DATE '1760-01-01', DATE '1980-12-31', '220 years');
 INSERT INTO Movement VALUES (5, 'Elizabethan Era', 'Literary', DATE '1760-01-01', DATE '1980-12-31', '220 years');
+INSERT INTO Movement VALUES (6, 'Enlightenment', 'Intellectual', DATE '1715-01-01', DATE '1789-07-14', '74 years');
+INSERT INTO Movement VALUES (7, 'Romanticism', 'Artistic', DATE '1800-01-01', DATE '1850-12-31', '50 years');
 
 --- Events ---
 INSERT INTO Event VALUES (1, 1, 'Discovery of Laws of Motion', 'Scientific', DATE '1919-05-26', DATE '1920-03-03', '9 months');
@@ -20,6 +24,7 @@ INSERT INTO Event VALUES (1, 2, 'Principia Mathematica Published', 'Scientific',
 INSERT INTO Event VALUES (3, 3, 'First Public Demonstration of the Light Bulb', 'Technological', DATE '1920-03-02', DATE '1920-03-03', '1 day');
 INSERT INTO Event VALUES (4, 4, 'Painting of Mona Lisa', 'Artistic', DATE '1919-05-26', DATE '1920-03-03', '9 months');
 INSERT INTO Event VALUES (4, 5, 'Painting of The Last Supper', 'Artistic', DATE '1919-05-26', DATE '1920-03-03', '9 months');
+
 
 --- Artifacts ---
 INSERT INTO Artifact VALUES (1, 'Mona Lisa', DATE '1920-03-03', 'Iconic Painting');
@@ -37,6 +42,11 @@ INSERT INTO Artifact VALUES (12, 'Macbeth', DATE '1920-03-03', 'Iconic play');
 INSERT INTO Artifact VALUES (13, 'Romeo and Juliet', DATE '1920-03-03', 'Iconic play');
 INSERT INTO Artifact VALUES (14, 'King Lear', DATE '1920-03-03', 'Iconic play');
 INSERT INTO Artifact VALUES (15, 'Othello', DATE '1920-03-03', 'Iconic play');
+INSERT INTO Artifact VALUES (16, 'Radioactivity Research Notes', DATE '1898-07-01', 'Discovery of Polonium');
+INSERT INTO Artifact VALUES (17, 'Sidereus Nuncius', DATE '1610-03-13', 'Astronomical Treatise');
+INSERT INTO Artifact VALUES (18, 'Tesla Coil Prototype', DATE '1891-05-20', 'High-frequency Transformer');
+INSERT INTO Artifact VALUES (19, 'On the Origin of Species', DATE '1859-11-24', 'Foundational Biology Text');
+INSERT INTO Artifact VALUES (20, 'Analytical Engine Notes', DATE '1842-01-01', 'First Computer Algorithm');
 
 --- Organizations ---
 INSERT INTO Organization VALUES (1, 'The Royal Society', 'Scientific', DATE '1760-01-01');
@@ -44,6 +54,9 @@ INSERT INTO Organization VALUES (2, 'Prussian Academy of Sciences', 'Scientific'
 INSERT INTO Organization VALUES (3, 'German Academy of Sciences', 'Scientific', DATE '1760-01-01');
 INSERT INTO Organization VALUES (4, 'Menlo Park', 'Technological', DATE '1760-01-01');
 INSERT INTO Organization VALUES (5, 'Kings Men Theatre Company', 'Theatre Company', DATE '1760-01-01');
+INSERT INTO Organization VALUES (6, 'Sorbonne University', 'Educational', DATE '1257-01-01');
+INSERT INTO Organization VALUES (7, 'Tesla Electric Light Co', 'Industrial', DATE '1884-12-01');
+INSERT INTO Organization VALUES (8, 'Accademia dei Lincei', 'Scientific', DATE '1603-08-17');
 
 --- Locations ---
 INSERT INTO Location VALUES ('Florence', 'Florence', 'Italy', 'Cultural / Artistic Center');
@@ -52,6 +65,9 @@ INSERT INTO Location VALUES ('Louvre Museum', 'Paris', 'France', 'Art Gallery');
 INSERT INTO Location VALUES ('Menlo Park Laboratory', 'Menlo Park', 'USA', 'Research Laboratory');
 INSERT INTO Location VALUES ('Globe Theatre', 'London', 'England', 'Museum');
 INSERT INTO Location VALUES ('Cambridge University', 'Cambridge', 'England', 'University');
+INSERT INTO Location VALUES ('Panthéon', 'Paris', 'France', 'Mausoleum');
+INSERT INTO Location VALUES ('Galileo Museum', 'Florence', 'Italy', 'Museum');
+INSERT INTO Location VALUES ('Down House', 'Kent', 'UK', 'Historic House');
 
 --- Citations ---
 INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 'Mona Lisa', 'Fred Jones', DATE '2020-08-17');
@@ -73,6 +89,8 @@ INSERT INTO IntellectualIdea VALUES (7, 'Theory', 'Physics', 'Quantum theory of 
 INSERT INTO IntellectualIdea VALUES (8, 'Law', 'Physics', 'First law of motion');
 INSERT INTO IntellectualIdea VALUES (9, 'Law', 'Physics', 'Second law of motion');
 INSERT INTO IntellectualIdea VALUES (10, 'Law', 'Physics', 'Third law of motion');
+INSERT INTO IntellectualIdea VALUES (11, 'Theory', 'Physics', 'Radioactivity');
+INSERT INTO IntellectualIdea VALUES (12, 'Theory', 'Biology', 'Natural Selection');
 
 --- PhysicalObject ---
 INSERT INTO PhysicalObject VALUES (1, 'Canvas', '400x200 cm', 10);
@@ -80,6 +98,7 @@ INSERT INTO PhysicalObject VALUES (2, 'Canvas', '400x200 cm', 10);
 INSERT INTO PhysicalObject VALUES (3, 'Glass and metal', '18x8x3 cm', 10);
 INSERT INTO PhysicalObject VALUES (4, 'Metal and wood', '40x40x40 cm', 10);
 INSERT INTO PhysicalObject VALUES (5, 'Metal and wood', '40x40x40 cm', 10);
+INSERT INTO PhysicalObject VALUES (18, 'Copper, Glass, Wood', '2x1x1 meters', 50.0);
 
 --- Textual ---
 INSERT INTO Textual VALUES (11, 'Play', 'Non-Legally Binding', 'English');
@@ -87,6 +106,10 @@ INSERT INTO Textual VALUES (12, 'Play', 'Non-Legally Binding', 'English');
 INSERT INTO Textual VALUES (13, 'Play', 'Non-Legally Binding', 'English');
 INSERT INTO Textual VALUES (14, 'Play', 'Non-Legally Binding', 'English');
 INSERT INTO Textual VALUES (15, 'Play', 'Non-Legally Binding', 'English');
+INSERT INTO Textual VALUES (16, 'Lab Notes', 'Public Domain', 'French');
+INSERT INTO Textual VALUES (17, 'Book', 'Public Domain', 'Latin');
+INSERT INTO Textual VALUES (19, 'Book', 'Copyright Expired', 'English');
+INSERT INTO Textual VALUES (20, 'Scientific Paper', 'Public Domain', 'English');
 
 --- ParticipatedIn ---
 INSERT INTO ParticipatedIn VALUES (1, 1, 'Discoverer');

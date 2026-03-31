@@ -87,7 +87,7 @@ router.get('/event/:id', async (req, res) => {
     if (result !== false) {
         res.status(200).json({ success: true, event: result });
     } else {
-        res.status(500).json({ success: false });
+        res.status(404).json({ success: false });
     }
 });
 
@@ -97,7 +97,7 @@ router.get('/figure/:id', async (req, res) => {
     if (result !== false) {
         res.status(200).json({ success: true, figure: result });
     } else {
-        res.status(500).json({ success: false });
+        res.status(404).json({ success: false });
     }
 });
 

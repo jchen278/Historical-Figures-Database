@@ -163,6 +163,10 @@ async function fetchFigure(figureID) {
             WHERE hf.FigureID = ${figureID}`
         );
 
+        if (result.rows.length !== 1) {
+            return false;
+        } 
+
         return result.rows[0];
     }).catch(() => {
         return false;
@@ -176,6 +180,10 @@ async function fetchEvent(eventID) {
             FROM Event e
             WHERE e.EventID = ${eventID}`
         );
+
+        if (result.rows.length !== 1) {
+            return false;
+        } 
 
         return result.rows[0];
     }).catch(() => {

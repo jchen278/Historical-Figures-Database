@@ -33,10 +33,20 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Selection Query</h2>
+    <p>Enter figureID to select a specific figure</p>
+    <form id="figureSelection">
+        FigureID: <input type="number" id="figureId" placeholder="Enter ID" required> <t>(required)</t><br><br>
+        <button type="submit">Get Figure</button>
+    </form>
 
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Projection Query</h2>
+    <p>Enter the columns that you would like to retrieve</p>
+    <form id="projectColumns">
+        Columns: <input type="text" id="columns" placeholder="Enter columns separated by commas" required> <t>(required)</t><br><br>
+        <button type="submit">Get Data</button>
+    </form>
 
     <br><hr><br> <!-- ========================================================================= -->
 

@@ -294,6 +294,8 @@ async function projectColumns(columns) {
     });
 }
 
+
+// aggregate with group by
 async function importantMovements() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(

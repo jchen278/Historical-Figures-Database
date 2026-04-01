@@ -110,20 +110,32 @@ router.post("/update-event", async (req, res) => {
     }
 });
 
-router.post("/delete-historical-figure", async (req, res) => {
-    const { figureID } = req.body;
-    const deleteResult = await appService.deleteHistoricalFigure(figureID);
-    if (deleteResult) {
-        res.json({ success: true });
+router.delete("/delete-event", async (req, res) => {
+    const { eventID } = req.query;
+    const deleteResult = await appService.deleteEvent(eventID);
+    if (deleteResult !== false) {
+        res.status(200).json({ success: true });
     } else {
         res.status(500).json({ success: false });
     }
 });
 
-router.post("/filter-figures", async (req, res) => {
-    const { filters } = req.body; 
+router.get("/filter-figures", async (req, res) => {
+    const { filters } = req.query; 
     const data = await appService.selectFiguresDynamic(filters);
     res.json({ data });
+});
+
+router.get('/movements-threshold', async (req, res) => {
+    const threshold = parseInt(req.query.threshold) || 1;
+    
+    const data = await appService.getMovementsWithMinEvents(threshold);
+    
+    if (data) {
+        res.status(200).json({ success: true, data: data });
+    } else {
+        res.status(500).json({ success: false, message: "Failed to fetch data." });
+    }
 });
 
 router.get("/artifacts-by-figure", async (req, res) => {

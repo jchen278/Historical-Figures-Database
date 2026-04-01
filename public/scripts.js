@@ -66,21 +66,36 @@ async function fetchAndDisplayUsers() {
     });
 }
 
-// This function initializes the demotable.
-// async function deleteFigure() {
-//     const response = await fetch("/figures", {
-//         method: 'DELETE'
-//     });
-//     const responseData = await response.json();
+// This function deletes events
+async function deleteEvent(event) {
+    event.preventDefault();
 
-//     if (responseData.success) {
-//         const messageElement = document.getElementById('deleteResultMsg');
-//         messageElement.textContent = "figure deleted successfully!";
-//         fetchTableData();
-//     } else {
-//         alert("Error initiating table!");
-//     }
-// }
+    const idValue = document.getElementById('deleteId').value;
+
+    const existsResponse = await fetch(`/event/${idValue}`, {
+        method: 'GET'
+    });
+
+    const messageElement = document.getElementById('deleteResultMsg');
+
+    if (existsResponse.status === 404) {
+        messageElement.textContent = "Invalid eventID!";
+        return;
+    }
+
+    const response = await fetch(`/delete-event?eventID=${idValue}`, {
+        method: 'DELETE'
+    });
+    const responseData = await response.json();
+    
+    if (responseData.success) {
+        
+        messageElement.textContent = "event deleted successfully!";
+        fetchTableData();
+    } else {
+        messageElement.textContent = "Error deleting event!";
+    }
+}
 
 // Inserts new records into the demotable.
 // async function insertFigure(event) {
@@ -369,15 +384,6 @@ async function fetchAggregateGroupBy() {
     messageElement.textContent = 'Loaded successfully.';
 }
 
-
-async function viewCitation()
-
-
-
-
-
-
-
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -387,7 +393,7 @@ window.onload = async function() {
 
     if (path === "/" || path === "/index.html") {
         await fetchTableData();
-        //document.getElementById("deleteFigure").addEventListener("click", deleteFigure);
+        document.getElementById("deleteDemotable").addEventListener("submit", deleteEvent);
         //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
         document.getElementById("updateForm").addEventListener("submit", updateEvent);
     }

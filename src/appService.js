@@ -221,11 +221,11 @@ async function updateEvent(event) {
     });
 }
 
-async function deleteHistoricalFigure(figureID) {
+async function deleteEvent(eventID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `DELETE FROM HistoricalFigure WHERE FigureID = :id`,
-            [figureID],
+            `DELETE FROM Event WHERE EventID = :id`,
+            [eventID],
             { autoCommit: true }
         );
 
@@ -255,6 +255,24 @@ async function selectFiguresDynamic(filters) {
 
         const result = await connection.execute(queryString, bindVars);
         return result.rows;
+    });
+}
+
+async function getMovementsWithMinEvents(minEvents) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT m.Name, COUNT(e.EventID) AS Total_Events 
+             FROM Movement m 
+             JOIN Event e ON m.MovementID = e.MovementID 
+             GROUP BY m.Name 
+             HAVING COUNT(e.EventID) >= :minEvents
+             ORDER BY Total_Events DESC`,
+            [minEvents]
+        );
+        return result.rows;
+    }).catch((err) => {
+        console.error(err);
+        return false;
     });
 }
 
@@ -350,7 +368,9 @@ module.exports = {
     fetchFigure,
     fetchEvent,
     updateEvent,
-    deleteHistoricalFigure,
+    deleteEvent,
+    selectFiguresDynamic,
+    getMovementsWithMinEvents,
     getArtifactsByFigure,
     figuresInSelectedEvents,
     lineageSelfJoin,

@@ -171,6 +171,33 @@ async function updateEvent(event) {
 
 // --------------------------------------------------------------
 
+// populates the figure selector with all figures
+async function populateFigures() {
+    const response = await fetch('/figures', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const figures = responseData.figures;
+
+    const dropdown = document.getElementById("figureArtifactId");
+
+    dropdown.innerHTML = '';
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Select a figure...";
+    dropdown.appendChild(defaultOption);
+
+    figures.forEach(figure => {
+        const option = document.createElement("option");
+
+        option.value = figure[0];
+        option.textContent = `${figure[0]} - ${figure[1]}`;
+
+        dropdown.appendChild(option);
+    });
+}
 
 // populates ArtifactByFigure table with artifacts by the selected figure
 async function artifactByFigure(event) {
@@ -208,7 +235,7 @@ async function artifactByFigure(event) {
         demotableContent.forEach(artifact => {
             const row = tableBody.insertRow();
             artifact.forEach((field, index) => {
-                if (index === 4 || index === 5 || index === 6) {
+                if ([4,5,6,7].includes(index)) {
                     if (field === null) {
                         field = "NA";
                     }
@@ -366,6 +393,7 @@ window.onload = async function() {
     }
 
     if(path === "/queries.html") {
+        await populateFigures();
         document.getElementById("artifactByFigure").addEventListener("submit", artifactByFigure);
     }
 

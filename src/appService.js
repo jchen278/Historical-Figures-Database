@@ -246,9 +246,11 @@ async function selectFiguresDynamic(filters) {
             filters.forEach((filter, index) => {
                 const paramName = `val${index}`;
                 const logicGate = index === 0 ? "" : ` ${filter.logic} `;
-                
-                queryString += `${logicGate}${filter.field} ${filter.operator} :${paramName}`;
-                
+                if (filter.field === "BirthDate" || filter.field === "DeathDate") {
+                    queryString += `${logicGate}${filter.field} ${filter.operator} TO_DATE(:${paramName}, 'YYYY-MM-DD')`;
+                } else {
+                    queryString += `${logicGate}${filter.field} ${filter.operator} :${paramName}`;
+                }
                 bindVars[paramName] = filter.value;
             });
         }

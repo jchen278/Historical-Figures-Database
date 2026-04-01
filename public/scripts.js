@@ -269,6 +269,87 @@ async function artifactByFigure(event) {
 
 // ---------------------------------------------------------------
 
+function addFilterRow() {
+    const container = document.getElementById('filter-container');
+    const newRow = document.createElement('div');
+    newRow.className = 'filter-row';
+    newRow.style.marginBottom = "10px";
+
+    newRow.innerHTML = `
+        <select class="logic-input">
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+        </select>
+        <select class="field-input">
+            <option value="FigureID">Figure ID</option>
+            <option value="Name">Name</option>
+            <option value="BirthDate">Birth Date</option>
+            <option value="DeathDate">Death Date</option>
+            <option value="Lifespan">Lifespan</option>
+            <option value="Ideology">Ideology</option>
+            <option value="Occupation">Occupation</option>  
+            <option value="Nationality">Nationality</option>
+        </select>
+
+        <span style="margin: 0 10px;"> = </span>
+        <input type="hidden" class="op-input" value="=">
+
+        <input type="text" class="val-input" placeholder="Value">
+        <button type="button" onclick="this.parentElement.remove()">Remove</button>
+    `;
+    container.appendChild(newRow);
+}
+
+async function executeSelection() {
+    const rows = document.getElementsByClassName('filter-row');
+    let queryString = "";
+
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        
+        const field = row.querySelector('.field-input').value;
+        const val = row.querySelector('.val-input').value;
+        const logic = row.querySelector('.logic-input').value;
+
+        if (i > 0) queryString += "&";
+        
+        queryString += `field${i}=${field}&val${i}=${val}&logic${i}=${logic}`;
+    }
+
+    const response = await fetch(`/filter-figures?${queryString}`);
+    const result = await response.json();
+    
+    displaySelectionResults(result.data);
+}
+
+function displaySelectionResults(data) {
+    const table = document.getElementById('selectionTable');
+    const tbody = table.getElementsByTagName('tbody')[0];
+    const msg = document.getElementById('selectionResultMsg');
+
+    if (!data || data.length === 0) {
+        table.style.display = 'none';
+        msg.innerText = "No figures match those criteria.";
+        return;
+    }
+
+    msg.innerText = "Successfully found " + data.length + " figures.";
+    table.style.display = 'table';
+    tbody.innerHTML = ''; 
+
+    data.forEach(rowData => {
+        const tr = tbody.insertRow();
+        rowData.forEach((cellData, index) => {
+            const td = tr.insertCell();
+            if ((index === 2 || index === 3) && cellData) {
+                td.textContent = new Date(cellData).toISOString().slice(0, 10);
+            } else {
+                td.textContent = cellData !== null ? cellData : "N/A";
+            }
+        });
+    });
+}
+
 // populates the event selector with all events
 async function populateEvents() {
     const response = await fetch('/events', {
@@ -399,6 +480,9 @@ window.onload = async function() {
     }
 
     if(path === "/queries.html") {
+        document.getElementById('addConditionBtn').addEventListener('click', addFilterRow);
+        document.getElementById('searchFiguresBtn').addEventListener('click', executeSelection);
+
         await populateFigures();
         document.getElementById("artifactByFigure").addEventListener("submit", artifactByFigure);
     }

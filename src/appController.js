@@ -121,7 +121,23 @@ router.delete("/delete-event", async (req, res) => {
 });
 
 router.get("/filter-figures", async (req, res) => {
-    const { filters } = req.query; 
+    const filters = [];
+    let i = 0;
+
+    while (req.query[`field${i}`]) {
+        let val = req.query[`val${i}`];
+        const op = "=";
+
+        filters.push({
+            field: req.query[`field${i}`],
+            operator: op,
+            value: val,
+            logic: req.query[`logic${i}`]
+        });
+        i++;
+    }
+    
+
     const data = await appService.selectFiguresDynamic(filters);
     res.json({ data });
 });

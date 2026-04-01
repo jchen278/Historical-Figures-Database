@@ -31,8 +31,48 @@
     </h1>
 
     <br><hr><br> <!-- ========================================================================= -->
+    <h2>Select Figure by Attribute</h2>
+    <p>AND operations are evaluated first then OR is evaluated</p>
+    <div id="filter-container">
+        <div class="filter-row" style="margin-bottom: 10px;">
+            <select class="field-input">
+                <option value="FigureID">Figure ID</option>
+                <option value="Name">Name</option>
+                <option value="BirthDate">Birth Date</option>
+                <option value="DeathDate">Death Date</option>
+                <option value="Lifespan">Lifespan</option>
+                <option value="Ideology">Ideology</option>
+                <option value="Occupation">Occupation</option>  
+                <option value="Nationality">Nationality</option>
+            </select>
+            
+            <span style="margin: 0 10px;"> = </span>
+            <input type="hidden" class="op-input" value="=">
 
-    <h2>Selection Query</h2>
+            <input type="text" class="val-input" placeholder="Value">
+            <input type="hidden" class="logic-input" value="AND">
+        </div>
+    </div>
+    
+    <button id="addConditionBtn">+ Add Condition</button>
+    <button id="searchFiguresBtn">Search</button>
+
+    <div id="selectionResultMsg"></div>
+    <table id="selectionTable" border="1" style="display:none; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>FigureID</th>
+                <th>Name</th>
+                <th>BirthDate</th>
+                <th>DeathDate</th>
+                <th>Lifespan</th>
+                <th>Ideology</th>
+                <th>Occupation</th>
+                <th>Nationality</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
 
     <br><hr><br> <!-- ========================================================================= -->
 

@@ -185,8 +185,8 @@ router.post("/project-columns", async (req, res) => {
 router.get("/important-movements", async (req, res) => {
     const result = await appService.importantMovements();
 
-    if (result === true) {
-        res.status(200).json({ success: true, figures: result });
+    if (result !== false) {
+        res.status(200).json({ success: true, rows: result });
     } else {
         res.status(500).json({ success: false });
     }

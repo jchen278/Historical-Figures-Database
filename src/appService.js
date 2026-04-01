@@ -321,9 +321,9 @@ async function importantMovements() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
             'SELECT m.Name, COUNT(e.EventID) AS Total_Events FROM Movement m JOIN Event e ON m.movementID = e.movementID GROUP BY m.Name ORDER BY Total_Events DESC');
-        return result.rows[0][0];
+        return result.rows;
     }).catch(() => {
-        return -1;
+        return false;
     });
 }
 

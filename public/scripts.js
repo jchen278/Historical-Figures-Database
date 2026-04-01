@@ -306,6 +306,51 @@ async function figuresInEvents(event) {
     }
 }  
 
+// Fills the aggregate GROUP BY table (events per movement) from /important-movements.
+async function fetchAggregateGroupBy() {
+    const messageElement = document.getElementById('aggregateGroupByMsg');
+    const tableElement = document.getElementById('aggregateGroupByTable');
+    if (!tableElement || !messageElement) {
+        return;
+    }
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/important-movements', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+
+    if (!response.ok || !responseData.success) {
+        messageElement.textContent = 'Error loading aggregate data.';
+        return;
+    }
+
+    const rows = responseData.rows;
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    rows.forEach((row) => {
+        const tr = tableBody.insertRow();
+        row.forEach((field, index) => {
+            const cell = tr.insertCell(index);
+            cell.textContent = field != null ? field : '';
+        });
+    });
+
+    messageElement.textContent = 'Loaded successfully.';
+}
+
+
+async function viewCitation()
+
+
+
+
+
+
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -326,6 +371,10 @@ window.onload = async function() {
 
     if (path === "/analytics.html") {
         await populateEvents();
+        const loadAggBtn = document.getElementById("loadAggregateGroupBy");
+        if (loadAggBtn) {
+            loadAggBtn.addEventListener("click", fetchAggregateGroupBy);
+        }
         document.getElementById("getFigures").addEventListener("click", figuresInEvents);
     }
 };

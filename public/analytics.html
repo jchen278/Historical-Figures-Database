@@ -59,6 +59,22 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Aggregation with HAVING Query</h2>
+    <p>Find movements that have at least this many events:</p>
+    <input type="number" id="havingThresholdInput" value="2" min="1">
+    <button type="button" id="loadAggregateHavingBtn">Search Movements</button>
+    <div id="aggregateHavingMsg" style="margin-top: 10px; font-weight: bold;"></div>
+    
+    <table id="aggregateHavingTable" border="1" style="display: none; margin-top: 10px;">
+        <thead>
+            <tr>
+                <th>Movement Name</th>
+                <th>Total Events</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
 
     <br><hr><br> <!-- ========================================================================= -->
 

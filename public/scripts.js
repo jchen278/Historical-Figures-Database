@@ -465,6 +465,58 @@ async function fetchAggregateGroupBy() {
     messageElement.textContent = 'Loaded successfully.';
 }
 
+// Fills the aggregate HAVING table (movements with >= X events)
+async function fetchAggregateHaving() {
+    const thresholdVal = document.getElementById('havingThresholdInput').value;
+    const messageElement = document.getElementById('aggregateHavingMsg');
+    const tableElement = document.getElementById('aggregateHavingTable');
+    
+    if (!tableElement || !messageElement) return;
+    
+    const tableBody = tableElement.querySelector('tbody');
+
+    if (!thresholdVal || thresholdVal < 1) {
+        messageElement.textContent = 'Please enter valid number of events (1 or more).';
+        tableElement.style.display = 'none';
+        return;
+    }
+
+    const response = await fetch(`/movements-threshold?threshold=${thresholdVal}`, {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+
+    if (!response.ok || !responseData.success) {
+        messageElement.textContent = 'Error loading HAVING aggregate data.';
+        tableElement.style.display = 'none';
+        return;
+    }
+
+    const rows = responseData.data;
+
+    if (rows.length === 0) {
+        messageElement.textContent = `No movements found with ${thresholdVal} or more events.`;
+        tableElement.style.display = 'none';
+        return;
+    }
+
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    rows.forEach((row) => {
+        const tr = tableBody.insertRow();
+        row.forEach((field, index) => {
+            const cell = tr.insertCell(index);
+            cell.textContent = field != null ? field : '';
+        });
+    });
+
+    messageElement.textContent = `Successfully found ${rows.length} movement(s).`;
+    tableElement.style.display = 'table';
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -493,6 +545,15 @@ window.onload = async function() {
         if (loadAggBtn) {
             loadAggBtn.addEventListener("click", fetchAggregateGroupBy);
         }
+        document.getElementById("getFigures").addEventListener("click", figuresInEvents);
+    }
+    if (path === "/analytics.html") {
+        await populateEvents();
+        
+        document.getElementById("loadAggregateGroupBy").addEventListener("click", fetchAggregateGroupBy);
+        
+        document.getElementById("loadAggregateHavingBtn").addEventListener("click", fetchAggregateHaving);
+
         document.getElementById("getFigures").addEventListener("click", figuresInEvents);
     }
 };

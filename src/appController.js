@@ -216,21 +216,6 @@ router.get("/geographical-distribution", async (req, res) => {
     }
 });
 
-router.get("/citation/:url", async (req, res) => {
-    try {
-        const { url } = req.params;
-        const citation = await appService.fetchCitation(url);
-
-        if (citation !== false) {
-            return res.status(200).json({ success: true, citation });
-        }
-
-        return res.status(404).json({ success: false, message: "Citation not found." });
-    } catch (err) {
-        console.error("GET /citation/:url:", err.message);
-        return res.status(500).json({ success: false, message: "Failed to fetch citation." });
-    }
-});
 
 
 module.exports = router;

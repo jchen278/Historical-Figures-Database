@@ -771,39 +771,6 @@ async function fetchNestedGeographicAggregate() {
     messageElement.textContent = rows.length ? `Loaded ${rows.length} row(s).` : 'No data returned.';
 }
 
-async function viewCitation() {
-    const urlValue = document.getElementById('url').value;
-    const msg = document.getElementById('citationResultMsg');
-    if (!msg) return;
-
-    if (!urlValue) {
-        msg.textContent = 'Please enter a citation URL.';
-        return;
-    }
-
-    const response = await fetch(`/citation/${encodeURIComponent(urlValue)}`, {
-        method: 'GET'
-    });
-
-    let responseData = null;
-    try {
-        responseData = await response.json();
-    } catch {
-        msg.textContent = 'Server returned a non-JSON response while fetching citation.';
-        return;
-    }
-
-    if (response.ok && responseData && responseData.success) {
-        msg.textContent = responseData.citation;
-    } else {
-        msg.textContent = responseData?.message || `Failed to fetch citation (HTTP ${response.status}).`;
-    }
-}
-
-
-
-
-
 
 
 
@@ -866,13 +833,6 @@ window.onload = async function() {
             insertForm.addEventListener('submit', insertEvent);
         }
         document.getElementById('updateForm').addEventListener('submit', updateEvent);
-        const citationForm = document.getElementById('citationForm');
-        if (citationForm) {
-            citationForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                viewCitation();
-            });
-        }
     }
 
     if (path.endsWith('/queries.html')) {

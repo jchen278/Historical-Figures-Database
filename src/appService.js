@@ -361,31 +361,6 @@ async function geographicDistribution() {
     }).catch(() => false);
 }
 
-async function fetchCitation(url) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `SELECT Title, Author, CreatedDate
-             FROM Citation
-             WHERE URL = :url`,
-            { url }
-        );
-        
-
-        if (!result.rows || result.rows.length !== 1) {
-            return false;
-        }
-
-        const row = result.rows[0];
-        const title = row[0];
-        const author = row[1];
-        const createdDate = row[2];
-        const createdDateStr = createdDate ? new Date(createdDate).toISOString().slice(0, 10) : '';
-
-        return `Title: ${title}\nAuthor: ${author}\nCreated: ${createdDateStr}`;
-    }).catch(() => {
-        return false;
-    });
-}
 
 module.exports = {
     testOracleConnection,
@@ -403,6 +378,5 @@ module.exports = {
     projectColumns,
     importantMovements,
     geographicDistribution,
-    fetchCitation,
     insertEvent
 };

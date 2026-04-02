@@ -39,6 +39,18 @@ router.post("/insert-demotable", async (req, res) => {
     }
 });
 
+
+
+router.post("/insert-event", async (req, res) => {
+    const { eventID, movementID, name, type, startDate, endDate, duration } = req.body;
+    const insertResult = await appService.insertEvent(eventID, movementID, name, type, startDate, endDate, duration);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.post("/update-name-demotable", async (req, res) => {
     const { oldName, newName } = req.body;
     const updateResult = await appService.updateNameDemotable(oldName, newName);
@@ -203,11 +215,13 @@ router.post("/project-columns", async (req, res) => {
 
     const data = await appService.projectColumns(columns);
     
-    if (data) {
-        res.json({ success: true, data: data });
-    } else {
-        res.status(500).json({ success: false });
+    if (data === null) {
+        return res.status(400).json({ success: false, message: "No valid columns selected." });
     }
+    if (data === false) {
+        return res.status(500).json({ success: false, message: "Database error running projection." });
+    }
+    res.json({ success: true, data: data });
 });
 
 router.get("/important-movements", async (req, res) => {
@@ -224,8 +238,8 @@ router.get("/important-movements", async (req, res) => {
 router.get("/geographical-distribution", async (req, res) => {
     const result = await appService.geographicDistribution();
 
-    if (result === true) {
-        res.status(200).json({ success: true, figures: result });
+    if (result !== false) {
+        res.status(200).json({ success: true, rows: result });
     } else {
         res.status(500).json({ success: false });
     }

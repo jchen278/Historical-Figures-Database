@@ -100,6 +100,22 @@ async function initiateDemotable() {
     });
 }
 
+async function insertEvent(id, movementid, name, type, startDate, endDate, duration) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration) VALUES (:movementid, :id, :name, :type, :startDate, :endDate, :duration)`,
+            [movementid, id, name, type, startDate, endDate, duration],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+
+
 async function insertDemotable(id, name) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -328,12 +344,31 @@ async function lineageSelfJoin() {
     });
 }
 
+
+
+
+/*
+Ben's Queries
+*/
+
+const FIGURE_PROJECT_COLUMNS = new Set([
+    'FigureID', 'Name', 'BirthDate', 'DeathDate', 'Lifespan', 'Ideology', 'Occupation', 'Nationality'
+]);
+
+// projection (whitelist columns to avoid SQL injection). Returns [] on success, null if no valid columns, false on DB error.
 async function projectColumns(columns) {
+    if (!Array.isArray(columns) || columns.length === 0) {
+        return null;
+    }
+    const safe = columns.filter((c) => FIGURE_PROJECT_COLUMNS.has(c));
+    if (safe.length === 0) {
+        return null;
+    }
     return await withOracleDB(async (connection) => {
-        const columnString = columns.join(', ');
+        const columnString = safe.join(', ');
         const result = await connection.execute(`SELECT ${columnString} FROM HistoricalFigure`);
         return result.rows;
-    });
+    }).catch(() => false);
 }
 
 
@@ -348,14 +383,24 @@ async function importantMovements() {
     });
 }
 
+
+
+// nested aggregation with GROUP BY: inner group counts events per location; outer group aggregates per country
 async function geographicDistribution() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            'SELECT l.Name, l.City, l.Country FROM Event e JOIN LocatedAt l ON e.eventID = l.eventID GROUP BY l.Name, l.City, l.Country ORDER BY COUNT(l.eventID) DESC');
-        return result.rows[0][0];
-    }).catch(() => {
-        return -1;
-    });
+        const result = await connection.execute(`
+            SELECT Country, MAX(EventCount) AS MaxEventsAtAnyLocationInCountry
+            FROM (
+                SELECT l.Country, l.Name, l.City, COUNT(e.EventID) AS EventCount
+                FROM Event e
+                JOIN LocatedAt l ON e.EventID = l.EventID
+                GROUP BY l.Country, l.Name, l.City
+            ) VenueCounts
+            GROUP BY Country
+            ORDER BY MaxEventsAtAnyLocationInCountry DESC
+        `);
+        return result.rows;
+    }).catch(() => false);
 }
 
 module.exports = {
@@ -378,5 +423,6 @@ module.exports = {
     lineageSelfJoin,
     projectColumns,
     importantMovements,
-    geographicDistribution
+    geographicDistribution,
+    insertEvent
 };

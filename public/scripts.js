@@ -98,39 +98,37 @@ async function deleteEvent(event) {
 }
 
 // Inserts new records into the demotable.
-// async function insertFigure(event) {
-//     event.preventDefault();
+async function insertEvent(event) {
+    event.preventDefault();
 
-//     const idValue = document.getElementById('insertId').value;
-//     const nameValue = document.getElementById('insertName').value;
-//     const birthValue = document.getElementById('insertBirth').value;
-//     const deathValue = document.getElementById('insertDeath').value;
-//     const lifeSpanValue = document.getElementById('insertLifeSpan').value;
-//     const ideologyValue = document.getElementById('insertIdeology').value;
-//     const occupationValue = document.getElementById('insertOccupation').value;
-//     const nationalityValue = document.getElementById('insertNationality').value;
+    const eventID = document.getElementById('insertId').value
+    const movementID = document.getElementById('insertMovementId').value
+    const name = document.getElementById('insertName').value
+    const type = document.getElementById('insertType').value
+    const startDate = new Date(document.getElementById('insertBirth').value).toISOString().slice(0, 10)
+    const endDate = new Date(document.getElementById('insertDeath').value).toISOString().slice(0, 10)
+    const duration = document.getElementById('insertDuration').value
 
-//     const response = await fetch('/insert-demotable', {
-//         method: 'POST',
-//         headers: {
-//             'Content-Type': 'application/json'
-//         },
-//         body: JSON.stringify({
-//             id: idValue,
-//             name: nameValue
-//         })
-//     });
+    const response = await fetch('/insert-event', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            eventID,
+            movementID,
+            name,
+            type,
+            startDate,
+            endDate,
+            duration
+        })
+    });
 
-//     const responseData = await response.json();
-//     const messageElement = document.getElementById('insertResultMsg');
-
-//     if (responseData.success) {
-//         messageElement.textContent = "Data inserted successfully!";
-//         fetchTableData();
-//     } else {
-//         messageElement.textContent = "Error inserting data!";
-//     }
-// }
+    const result = await response.json();
+    const msg = document.getElementById('insertResultMsg');
+    msg.textContent = result.success ? "Event inserted successfully!" : "Error inserting event.";
+    
+    if (result.success) fetchTableData();
+}
 
 // Updates data of Event.
 async function updateEvent(event) {
@@ -183,6 +181,63 @@ async function updateEvent(event) {
         messageElement.textContent = "Error updating event!";
     }
 }
+
+// Projects selected HistoricalFigure columns via POST /project-columns
+async function projectColumns(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('projectionForm');
+    const checked = Array.from(form.querySelectorAll('input[name="projCol"]:checked')).map((el) => el.value);
+    const messageElement = document.getElementById('projectionResultMsg');
+    const table = document.getElementById('projectionTable');
+    const thead = document.getElementById('projectionTableHead');
+    const tbody = table.querySelector('tbody');
+
+    if (checked.length === 0) {
+        messageElement.textContent = 'Select at least one column.';
+        table.style.display = 'none';
+        return;
+    }
+
+    const response = await fetch('/project-columns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ columns: checked })
+    });
+
+    const responseData = await response.json();
+
+    if (!response.ok || !responseData.success) {
+        messageElement.textContent = responseData.message || 'Projection failed.';
+        table.style.display = 'none';
+        return;
+    }
+
+    const data = responseData.data;
+    messageElement.textContent = `Showing ${data.length} row(s).`;
+
+    thead.innerHTML = '<tr>' + checked.map((c) => `<th>${c}</th>`).join('') + '</tr>';
+    tbody.innerHTML = '';
+
+    data.forEach((row) => {
+        const tr = tbody.insertRow();
+        row.forEach((cell, index) => {
+            const td = tr.insertCell();
+            const colName = checked[index];
+            if ((colName === 'BirthDate' || colName === 'DeathDate') && cell) {
+                td.textContent = new Date(cell).toISOString().slice(0, 10);
+            } else {
+                td.textContent = cell != null ? cell : 'N/A';
+            }
+        });
+    });
+
+    table.style.display = 'table';
+}
+
+
+
+
 
 // --------------------------------------------------------------
 
@@ -517,6 +572,50 @@ async function fetchAggregateHaving() {
     tableElement.style.display = 'table';
 }
 
+async function fetchNestedGeographicAggregate() {
+    const messageElement = document.getElementById('nestedAggregateMsg');
+    const tableElement = document.getElementById('nestedAggregateTable');
+    if (!tableElement || !messageElement) {
+        return;
+    }
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/geographical-distribution', { method: 'GET' });
+    const responseData = await response.json();
+
+    if (!response.ok || !responseData.success) {
+        messageElement.textContent = 'Error loading nested aggregate data.';
+        if (tableBody) tableBody.innerHTML = '';
+        return;
+    }
+
+    const rows = responseData.rows || [];
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    rows.forEach((row) => {
+        const tr = tableBody.insertRow();
+        row.forEach((field, index) => {
+            const cell = tr.insertCell(index);
+            cell.textContent = field != null ? field : '';
+        });
+    });
+
+    messageElement.textContent = rows.length ? `Loaded ${rows.length} row(s).` : 'No data returned.';
+}
+
+async function viewCitation() {
+    const urlValue = document.getElementById('url').value;
+    const response = await fetch(`/citation/${encodeURIComponent(urlValue)}`, {
+        method: 'GET'
+    });
+    const responseData = await response.json();
+    const citation = responseData.citation;
+    const msg = document.getElementById('citationResultMsg');
+    if (msg) msg.textContent = citation;
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -527,34 +626,49 @@ window.onload = async function() {
     if (path === "/" || path === "/index.html") {
         await fetchTableData();
         document.getElementById("deleteDemotable").addEventListener("submit", deleteEvent);
-        //document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
+        document.getElementById("insertForm").addEventListener("submit", insertEvent);
         document.getElementById("updateForm").addEventListener("submit", updateEvent);
     }
 
-    if(path === "/queries.html") {
+    if (path === "/queries.html") {
         document.getElementById('addConditionBtn').addEventListener('click', addFilterRow);
         document.getElementById('searchFiguresBtn').addEventListener('click', executeSelection);
 
         await populateFigures();
         document.getElementById("artifactByFigure").addEventListener("submit", artifactByFigure);
+
+        const projectionForm = document.getElementById('projectionForm');
+        if (projectionForm) {
+            projectionForm.addEventListener('submit', projectColumns);
+        }
     }
 
     if (path === "/analytics.html") {
         await populateEvents();
+
         const loadAggBtn = document.getElementById("loadAggregateGroupBy");
         if (loadAggBtn) {
             loadAggBtn.addEventListener("click", fetchAggregateGroupBy);
         }
+        const loadHavingBtn = document.getElementById("loadAggregateHavingBtn");
+        if (loadHavingBtn) {
+            loadHavingBtn.addEventListener("click", fetchAggregateHaving);
+        }
+        const nestedBtn = document.getElementById("loadNestedAggregateBtn");
+        if (nestedBtn) {
+            nestedBtn.addEventListener("click", fetchNestedGeographicAggregate);
+        }
         document.getElementById("getFigures").addEventListener("click", figuresInEvents);
     }
-    if (path === "/analytics.html") {
-        await populateEvents();
-        
-        document.getElementById("loadAggregateGroupBy").addEventListener("click", fetchAggregateGroupBy);
-        
-        document.getElementById("loadAggregateHavingBtn").addEventListener("click", fetchAggregateHaving);
 
-        document.getElementById("getFigures").addEventListener("click", figuresInEvents);
+    if (path === "/" || path === "/index.html") {
+        const citationForm = document.getElementById('citationForm');
+        if (citationForm) {
+            citationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                viewCitation();
+            });
+        }
     }
 };
 

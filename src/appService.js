@@ -103,14 +103,20 @@ async function initiateDemotable() {
 async function insertEvent(id, movementid, name, type, startDate, endDate, duration) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration) VALUES (:movementid, :id, :name, :type, :startDate, :endDate, :duration)`,
-            [movementid, id, name, type, startDate, endDate, duration],
+            `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration)
+             VALUES (:mov, :ev, :nm, :tp, TO_DATE(:sd, 'YYYY-MM-DD'), TO_DATE(:ed, 'YYYY-MM-DD'), :dur)`,
+            {
+                mov: movementid,
+                ev: id,
+                nm: name,
+                tp: type,
+                sd: startDate,
+                ed: endDate,
+                dur: duration
+            },
             { autoCommit: true }
         );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+        return result.rowsAffected > 0;
     });
 }
 

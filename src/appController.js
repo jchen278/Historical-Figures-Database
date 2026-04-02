@@ -42,14 +42,32 @@ router.post("/insert-demotable", async (req, res) => {
 
 
 router.post("/insert-event", async (req, res) => {
-    const { eventID, movementID, name, type, startDate, endDate, duration } = req.body;
-    const insertResult = await appService.insertEvent(eventID, movementID, name, type, startDate, endDate, duration);
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
+    try {
+        const { eventID, movementID, name, type, startDate, endDate, duration } = req.body;
+        const insertResult = await appService.insertEvent(
+            eventID,
+            movementID,
+            name,
+            type,
+            startDate,
+            endDate,
+            duration
+        );
+        if (insertResult) {
+            res.json({ success: true });
+        } else {
+            res.status(500).json({ success: false, error: 'No row was inserted.' });
+        }
+    } catch (err) {
+        console.error('POST /insert-event:', err.message);
+        res.status(500).json({
+            success: false,
+            error: err.message || 'Database error during insert.'
+        });
     }
 });
+
+
 
 router.post("/update-name-demotable", async (req, res) => {
     const { oldName, newName } = req.body;

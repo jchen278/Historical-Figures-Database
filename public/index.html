@@ -54,18 +54,16 @@
 
     <br><hr><br> <!-- ========================================================================= -->
 
-    <h2>Insert Figure</h2>
-    <p>Fill in all required fields to insert a new figure.</p>
+    <h2>Insert Event</h2>
+    <p>Fill in all required fields to insert a new event.</p>
     <form id="insertForm">
-        FigureID: <input type="number" id="insertId" placeholder="Enter ID" required> <t>(required)</t> <br><br>
-        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100" required> <t>(required)</t> <br><br>
-        BirthDate: <input type="date" id="insertBirth" placeholder="Enter BirthDate" required> <t>(required)</t> <br><br>
-        DeathDate: <input type="date" id="insertDeath" placeholder="Enter DeathDate" required> <t>(required)</t> <br><br>
-        Lifespan: <input type="number" id="insertLifeSpan" placeholder="Enter Lifespan" required> <t>(required)</t> <br><br>
-        Ideology: <input type="text" id="insertIdeology" placeholder="Enter Ideology" maxlength="100"> <br><br>
-        Occupation: <input type="text" id="insertOccupation" placeholder="Enter Occupation" maxlength="100"> <br><br>
-        Nationality: <input type="text" id="insertNationality" placeholder="Enter Nationality" maxlength="100"> <br><br>
-
+        EventID: <input type="number" id="insertId" placeholder="Enter EventID" required> <t>(required)</t><br><br>
+        MovementID: <input type="number" id="insertMovementId" placeholder="Enter MovementID"> <t>(required)</t><br><br>
+        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100"> <t>(required)</t><br><br>
+        Type: <input type="text" id="insertType" placeholder="Enter Type" maxlength="50"> <t>(required)</t><br><br>
+        StartDate: <input type="date" id="insertBirth" placeholder="Enter StartDate"> <t>(required)</t><br><br>
+        EndDate: <input type="date" id="insertDeath" placeholder="Enter EndDate"> <t>(required)</t><br><br>
+        Duration: <input type="text" id="insertDuration" placeholder="Enter Duration" maxlength="20"> <t>(required)</t><br><br>
         <button type="submit">Insert</button>
     </form>
     <!-- A placeholder to display messages related to the insert operation. -->
@@ -101,20 +99,16 @@
     <!-- A placeholder to display messages related to the delete operation. -->
     <div id="deleteResultMsg"></div>
 
-    <script src="scripts.js"></script>
-
-
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>View Citation</h2>
     <p>Enter the URL of the citation you want to view.</p>
-    <form id="updateForm">
+    <form id="citationForm">
         URL: <input type="text" id="url" placeholder="Enter URL" required> <t>(required)</t><br><br>
 
         <button type="submit">View</button>
     </form>
-    <!-- A placeholder to display messages related to the update operation. -->
-    <div id="updateResultMsg"></div>
+    <div id="citationResultMsg"></div>
     
     <br><hr><br> <!-- ========================================================================= -->
 

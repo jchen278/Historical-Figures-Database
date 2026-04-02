@@ -77,6 +77,24 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Projection Query</h2>
+    <p>Choose which columns from <code>HistoricalFigure</code> to show (at least one):</p>
+    <form id="projectionForm">
+        <label><input type="checkbox" name="projCol" value="FigureID"> FigureID</label><br>
+        <label><input type="checkbox" name="projCol" value="Name"> Name</label><br>
+        <label><input type="checkbox" name="projCol" value="BirthDate"> BirthDate</label><br>
+        <label><input type="checkbox" name="projCol" value="DeathDate"> DeathDate</label><br>
+        <label><input type="checkbox" name="projCol" value="Lifespan"> Lifespan</label><br>
+        <label><input type="checkbox" name="projCol" value="Ideology"> Ideology</label><br>
+        <label><input type="checkbox" name="projCol" value="Occupation"> Occupation</label><br>
+        <label><input type="checkbox" name="projCol" value="Nationality"> Nationality</label><br>
+        <br>
+        <button type="submit">Run projection</button>
+    </form>
+    <div id="projectionResultMsg"></div>
+    <table id="projectionTable" border="1" style="display:none; margin-top: 16px;">
+        <thead id="projectionTableHead"></thead>
+        <tbody></tbody>
+    </table>
 
     <br><hr><br> <!-- ========================================================================= -->
 

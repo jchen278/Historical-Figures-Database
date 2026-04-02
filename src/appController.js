@@ -79,8 +79,10 @@ router.get('/figure/:id', async (req, res) => {
 
 router.post("/update-event", async (req, res) => {
     const updateResult = await appService.updateEvent(req.body);
-    if (updateResult !== false) {
+    if (updateResult === true) {
         res.sendStatus(204);
+    } else if (updateResult.includes("ORA-02291")) {
+        res.status(400).json({ success: false, message: "movementID does not exist." });
     } else {
         res.status(500).json({ success: false });
     }

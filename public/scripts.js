@@ -220,7 +220,10 @@ async function updateEvent(event) {
         })
     });
 
-    if (response.status === 204) {
+    if (response.status === 400) {
+        const data = await response.json();
+        messageElement.textContent = data.message;
+    } else if (response.status === 204) {
         messageElement.textContent = "event updated successfully!";
         fetchTableData();
     } else {

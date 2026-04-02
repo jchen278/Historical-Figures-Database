@@ -79,22 +79,22 @@ async function testOracleConnection() {
 async function insertEvent(id, movementid, name, type, startDate, endDate, duration) {
     return await withOracleDB(async (connection) => {
         try {
-        const result = await connection.execute(
-            `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration)
-             VALUES (:mov, :ev, :nm, :tp, TO_DATE(:sd, 'YYYY-MM-DD'), TO_DATE(:ed, 'YYYY-MM-DD'), :dur)`,
-            {
-                mov: movementid,
-                ev: id,
-                nm: name,
-                tp: type,
-                sd: startDate,
-                ed: endDate,
-                dur: duration
-            },
-            { autoCommit: true }
-        );
+            await connection.execute(
+                `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration)
+                VALUES (:mov, :ev, :nm, :tp, TO_DATE(:sd, 'YYYY-MM-DD'), TO_DATE(:ed, 'YYYY-MM-DD'), :dur)`,
+                {
+                    mov: movementid,
+                    ev: id,
+                    nm: name,
+                    tp: type,
+                    sd: startDate,
+                    ed: endDate,
+                    dur: duration
+                },
+                { autoCommit: true }
+            );
 
-        return { success: true };
+            return { success: true };
         
         } catch (err) {
             if (err.message.includes("ORA-02291")) {
@@ -166,28 +166,33 @@ async function fetchEvent(eventID) {
 //Oracle does not support ON UPDATE (foreign keys should be updated, we did not)
 async function updateEvent(event) {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-        `UPDATE Event
-        SET MovementID = :movementID,
-        Name = :name,
-        Type = :type,
-        StartDate = TO_DATE(:startDate, 'YYYY-MM-DD'),
-        EndDate = TO_DATE(:endDate, 'YYYY-MM-DD'),
-        Duration = :duration
-        WHERE EventID = :id`,
-        {
-            movementID: event.movementID,
-            name: event.name,
-            type: event.type,
-            startDate: event.startDate,
-            endDate: event.endDate,
-            duration: event.duration,
-            id: event.eventID
-        },
-        { autoCommit: true }
-    );
+        try {
+            const result = await connection.execute(
+                `UPDATE Event
+                SET MovementID = :movementID,
+                Name = :name,
+                Type = :type,
+                StartDate = TO_DATE(:startDate, 'YYYY-MM-DD'),
+                EndDate = TO_DATE(:endDate, 'YYYY-MM-DD'),
+                Duration = :duration
+                WHERE EventID = :id`,
+                {
+                    movementID: event.movementID,
+                    name: event.name,
+                    type: event.type,
+                    startDate: event.startDate,
+                    endDate: event.endDate,
+                    duration: event.duration,
+                    id: event.eventID
+                },
+                { autoCommit: true }
+            );
 
-        return result.rowsAffected && result.rowsAffected == 1
+            return result.rowsAffected && result.rowsAffected == 1
+
+        } catch (err) {
+            return err.message;
+        }
     }).catch(() => {
         return false;
     });

@@ -248,7 +248,7 @@ router.get("/important-movements", async (req, res) => {
     if (result !== false) {
         res.status(200).json({ success: true, rows: result });
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, message: "Database query failed for important-movements." });
     }
 });
 
@@ -259,7 +259,23 @@ router.get("/geographical-distribution", async (req, res) => {
     if (result !== false) {
         res.status(200).json({ success: true, rows: result });
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, message: "Database query failed for geographical-distribution." });
+    }
+});
+
+router.get("/citation/:url", async (req, res) => {
+    try {
+        const { url } = req.params;
+        const citation = await appService.fetchCitation(url);
+
+        if (citation !== false) {
+            return res.status(200).json({ success: true, citation });
+        }
+
+        return res.status(404).json({ success: false, message: "Citation not found." });
+    } catch (err) {
+        console.error("GET /citation/:url:", err.message);
+        return res.status(500).json({ success: false, message: "Failed to fetch citation." });
     }
 });
 

@@ -630,7 +630,10 @@ async function fetchAggregateGroupBy() {
     const responseData = await response.json();
 
     if (!response.ok || !responseData.success) {
-        messageElement.textContent = 'Error loading aggregate data.';
+        const detail = responseData?.message || responseData?.error || '';
+        messageElement.textContent = detail
+            ? `Error loading aggregate data: ${detail}`
+            : `Error loading aggregate data (HTTP ${response.status}).`;
         return;
     }
 
@@ -714,7 +717,10 @@ async function fetchNestedGeographicAggregate() {
     const responseData = await response.json();
 
     if (!response.ok || !responseData.success) {
-        messageElement.textContent = 'Error loading nested aggregate data.';
+        const detail = responseData?.message || responseData?.error || '';
+        messageElement.textContent = detail
+            ? `Error loading nested aggregate data: ${detail}`
+            : `Error loading nested aggregate data (HTTP ${response.status}).`;
         if (tableBody) tableBody.innerHTML = '';
         return;
     }
@@ -737,13 +743,31 @@ async function fetchNestedGeographicAggregate() {
 
 async function viewCitation() {
     const urlValue = document.getElementById('url').value;
+    const msg = document.getElementById('citationResultMsg');
+    if (!msg) return;
+
+    if (!urlValue) {
+        msg.textContent = 'Please enter a citation URL.';
+        return;
+    }
+
     const response = await fetch(`/citation/${encodeURIComponent(urlValue)}`, {
         method: 'GET'
     });
-    const responseData = await response.json();
-    const citation = responseData.citation;
-    const msg = document.getElementById('citationResultMsg');
-    if (msg) msg.textContent = citation;
+
+    let responseData = null;
+    try {
+        responseData = await response.json();
+    } catch {
+        msg.textContent = 'Server returned a non-JSON response while fetching citation.';
+        return;
+    }
+
+    if (response.ok && responseData && responseData.success) {
+        msg.textContent = responseData.citation;
+    } else {
+        msg.textContent = responseData?.message || `Failed to fetch citation (HTTP ${response.status}).`;
+    }
 }
 
 
@@ -759,7 +783,7 @@ async function viewCitation() {
 helper functions
 */
 // For "Aggregation with GROUP BY"
-async function fetchAggregateGroupBy() {
+async function fetchAggregateGroupByHelper() {
     const tableBody = document.querySelector("#aggregateGroupByTable tbody");
     try {
         const response = await fetch('/important-movements'); // Ensure this route is in your Express app
@@ -778,7 +802,7 @@ async function fetchAggregateGroupBy() {
 }
 
 // For "Nested aggregation"
-async function fetchNestedGeographicAggregate() {
+async function fetchNestedGeographicAggregateHelper() {
     const tableBody = document.querySelector("#nestedAggregateTable tbody");
     try {
         const response = await fetch('/geographic-distribution');

@@ -285,10 +285,10 @@ async function selectFiguresDynamic(filters) {
 async function getMovementsWithMinEvents(minEvents) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT m.Name, COUNT(e.EventID) AS Total_Events 
+            `SELECT m.MovementID, m.Name, COUNT(e.EventID) AS Total_Events 
              FROM Movement m 
              JOIN Event e ON m.MovementID = e.MovementID 
-             GROUP BY m.Name 
+             GROUP BY m.MovementID 
              HAVING COUNT(e.EventID) >= :minEvents
              ORDER BY Total_Events DESC`,
             [minEvents]
@@ -426,7 +426,7 @@ async function geographicDistribution() {
                 FROM Event e
                 JOIN LocatedAt l ON e.EventID = l.EventID
                 GROUP BY l.Country, l.Name, l.City
-            ) VenueCounts
+            ) AS VenueCounts
             GROUP BY Country
             ORDER BY MaxEventsAtAnyLocationInCountry DESC
         `);

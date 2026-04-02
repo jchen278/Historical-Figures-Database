@@ -246,6 +246,8 @@ CREATE TABLE ArtifactData(
 
 -- Insert statements values are not all informationally accurate and are just for testing purposes.
 
+-- Insert statements values are not all informationally accurate and are just for testing purposes.
+
 INSERT INTO HistoricalFigure VALUES (1, 'Isaac Newton', DATE '1642-12-25', DATE '1727-03-20', 84, 'Natural Philosophy', 'Physicist', 'English');
 INSERT INTO HistoricalFigure VALUES (2, 'Albert Einstein', DATE '1879-03-14', DATE '1955-04-18', 76, 'Socialism', 'Theoretical Physicist', 'German');
 INSERT INTO HistoricalFigure VALUES (3, 'Thomas Edison', DATE '1847-02-11', DATE '1931-10-18', 84, 'Empiricism', 'Inventor', 'American');
@@ -433,3 +435,87 @@ INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Theory_of_relati
 INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Phonograph', 3, 'Information on the Industrial Revolution.');
 INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Mona_Lisa', 4, 'Information on the Renaissance.');
 INSERT INTO MovementData VALUES ('https://en.wikipedia.org/wiki/Hamlet', 5, 'Information on the Elizabethan Era.');
+
+-- ------------------------------------------------------------
+-- Additional test data (more rows for frontend queries)
+-- ------------------------------------------------------------
+
+--- More HistoricalFigure ---
+INSERT INTO HistoricalFigure VALUES (9, 'Ada Lovelace', DATE '1815-12-10', DATE '1852-11-27', 37, 'Analytical Engines', 'Mathematician', 'English');
+INSERT INTO HistoricalFigure VALUES (10, 'Charles Darwin', DATE '1809-02-12', DATE '1882-04-19', 73, 'Evolution', 'Naturalist', 'British');
+INSERT INTO HistoricalFigure VALUES (11, 'Gregor Mendel', DATE '1822-07-20', DATE '1884-01-06', 61, 'Genetics', 'Scientist', 'Austrian');
+INSERT INTO HistoricalFigure VALUES (12, 'Nicolaus Copernicus', DATE '1473-02-19', DATE '1543-05-24', 70, 'Heliocentrism', 'Astronomer', 'Polish');
+INSERT INTO HistoricalFigure VALUES (13, 'Louis Pasteur', DATE '1822-12-27', DATE '1895-09-28', 72, 'Germ Theory', 'Microbiologist', 'French');
+INSERT INTO HistoricalFigure VALUES (14, 'Isaac Asimov', DATE '1920-01-02', DATE '1992-04-06', 72, 'Science Fiction', 'Writer', 'American');
+INSERT INTO HistoricalFigure VALUES (15, 'Rachel Carson', DATE '1907-05-27', DATE '1964-04-14', 56, 'Environmentalism', 'Marine Biologist', 'American');
+INSERT INTO HistoricalFigure VALUES (16, 'Alan Turing', DATE '1912-06-23', DATE '1954-06-07', 41, 'Computation', 'Computer Scientist', 'British');
+
+--- More Citations (used by “View Citation”) ---
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Ada_Lovelace', 'Ada Lovelace', 'Charles Smith', DATE '2020-08-18');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Charles_Darwin', 'Charles Darwin', 'Jane Doe', DATE '2020-08-18');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Gregor_Mendel', 'Gregor Mendel', 'Robert Johnson', DATE '2020-08-18');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Louis_Pasteur', 'Louis Pasteur', 'Emily White', DATE '2020-08-18');
+INSERT INTO Citation VALUES ('https://en.wikipedia.org/wiki/Alan_Turing', 'Alan Turing', 'Michael Brown', DATE '2020-08-18');
+
+--- More Movements ---
+INSERT INTO Movement VALUES (8, 'Germ Theory', 'Scientific', DATE '1870-01-01', DATE '1910-12-31', '40 years');
+INSERT INTO Movement VALUES (9, 'Revolutionary Computing', 'Technological', DATE '1930-01-01', DATE '1960-12-31', '30 years');
+INSERT INTO Movement VALUES (10, 'Evolutionary Studies', 'Biological', DATE '1850-01-01', DATE '1900-12-31', '50 years');
+
+--- More Events ---
+INSERT INTO Event VALUES (8, 6, 'Pasteur Advances Germ Theory', 'Scientific', DATE '1880-01-01', DATE '1881-12-31', '2 years');
+INSERT INTO Event VALUES (9, 7, 'Turing Machine Proposal', 'Scientific', DATE '1936-01-01', DATE '1937-12-31', '2 years');
+INSERT INTO Event VALUES (10, 8, 'On the Origin of Species Publication', 'Scientific', DATE '1859-11-24', DATE '1859-11-24', '1 day');
+INSERT INTO Event VALUES (9, 9, 'Lovelace Algorithm Notes', 'Technological', DATE '1843-01-01', DATE '1843-12-31', '1 year');
+INSERT INTO Event VALUES (10, 10, 'Mendel’s Laws Discussion', 'Scientific', DATE '1865-01-01', DATE '1866-12-31', '2 years');
+INSERT INTO Event VALUES (8, 11, 'Statistical Testing Methods', 'Scientific', DATE '1889-01-01', DATE '1891-12-31', '3 years');
+INSERT INTO Event VALUES (9, 12, 'Computing Breakthrough Demonstration', 'Technological', DATE '1950-01-01', DATE '1951-12-31', '2 years');
+
+--- LocatedAt (reuse existing Location rows) ---
+INSERT INTO LocatedAt VALUES (6, 'Menlo Park Laboratory', 'Menlo Park', 'USA');
+INSERT INTO LocatedAt VALUES (7, 'Cambridge University', 'Cambridge', 'England');
+INSERT INTO LocatedAt VALUES (8, 'Louvre Museum', 'Paris', 'France');
+INSERT INTO LocatedAt VALUES (9, 'Globe Theatre', 'London', 'England');
+INSERT INTO LocatedAt VALUES (10, 'Panthéon', 'Paris', 'France');
+INSERT INTO LocatedAt VALUES (11, 'Down House', 'Kent', 'UK');
+INSERT INTO LocatedAt VALUES (12, 'Galileo Museum', 'Florence', 'Italy');
+
+--- ParticipatedIn (new event ↔ figure pairs) ---
+INSERT INTO ParticipatedIn VALUES (6, 13, 'Author');
+INSERT INTO ParticipatedIn VALUES (6, 10, 'Reviewer');
+INSERT INTO ParticipatedIn VALUES (7, 16, 'Author');
+INSERT INTO ParticipatedIn VALUES (7, 9, 'Collaborator');
+INSERT INTO ParticipatedIn VALUES (8, 10, 'Author');
+INSERT INTO ParticipatedIn VALUES (8, 11, 'Contributor');
+INSERT INTO ParticipatedIn VALUES (9, 9, 'Author');
+INSERT INTO ParticipatedIn VALUES (9, 16, 'Reviewer');
+INSERT INTO ParticipatedIn VALUES (10, 11, 'Author');
+INSERT INTO ParticipatedIn VALUES (10, 10, 'Support');
+INSERT INTO ParticipatedIn VALUES (11, 15, 'Contributor');
+INSERT INTO ParticipatedIn VALUES (11, 14, 'Reviewer');
+INSERT INTO ParticipatedIn VALUES (12, 16, 'Author');
+INSERT INTO ParticipatedIn VALUES (12, 12, 'Collaborator');
+
+--- CreatedBy (new figures linked to existing artifacts) ---
+INSERT INTO CreatedBy VALUES (11, 9, 'Mathematician');
+INSERT INTO CreatedBy VALUES (1, 10, 'Naturalist');
+INSERT INTO CreatedBy VALUES (12, 11, 'Geneticist');
+INSERT INTO CreatedBy VALUES (13, 13, 'Microbiologist');
+INSERT INTO CreatedBy VALUES (14, 15, 'Ecologist');
+INSERT INTO CreatedBy VALUES (4, 16, 'Computer Scientist');
+
+--- Mentored relationships (more rows) ---
+INSERT INTO Mentored VALUES (9, 16);
+INSERT INTO Mentored VALUES (10, 11);
+INSERT INTO Mentored VALUES (12, 13);
+INSERT INTO Mentored VALUES (14, 15);
+
+--- MemberOf (more rows) ---
+INSERT INTO MemberOf VALUES (9, 6, 'Member');
+INSERT INTO MemberOf VALUES (10, 7, 'Member');
+INSERT INTO MemberOf VALUES (11, 8, 'Member');
+INSERT INTO MemberOf VALUES (12, 1, 'Member');
+INSERT INTO MemberOf VALUES (13, 4, 'Member');
+INSERT INTO MemberOf VALUES (14, 2, 'Member');
+INSERT INTO MemberOf VALUES (15, 3, 'Member');
+INSERT INTO MemberOf VALUES (16, 5, 'Member');

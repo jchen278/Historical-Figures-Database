@@ -15,36 +15,10 @@ router.get('/check-db-connection', async (req, res) => {
     }
 });
 
-router.get('/demotable', async (req, res) => {
-    const tableContent = await appService.fetchDemotableFromDb();
-    res.json({data: tableContent});
-});
-
-router.post("/initiate-demotable", async (req, res) => {
-    const initiateResult = await appService.initiateDemotable();
-    if (initiateResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-});
-
-router.post("/insert-demotable", async (req, res) => {
-    const { id, name } = req.body;
-    const insertResult = await appService.insertDemotable(id, name);
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-});
-
-
-
 router.post("/insert-event", async (req, res) => {
     try {
         const { eventID, movementID, name, type, startDate, endDate, duration } = req.body;
-        const insertResult = await appService.insertEvent(
+        const { success, error } = await appService.insertEvent(
             eventID,
             movementID,
             name,
@@ -53,43 +27,15 @@ router.post("/insert-event", async (req, res) => {
             endDate,
             duration
         );
-        if (insertResult) {
-            res.json({ success: true });
+        if (success) {
+            res.json({ success });
         } else {
-            res.status(500).json({ success: false, error: 'No row was inserted.' });
+            res.status(500).json({ success, error });
         }
     } catch (err) {
-        console.error('POST /insert-event:', err.message);
         res.status(500).json({
             success: false,
             error: err.message || 'Database error during insert.'
-        });
-    }
-});
-
-
-
-router.post("/update-name-demotable", async (req, res) => {
-    const { oldName, newName } = req.body;
-    const updateResult = await appService.updateNameDemotable(oldName, newName);
-    if (updateResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-});
-
-router.get('/count-demotable', async (req, res) => {
-    const tableCount = await appService.countDemotable();
-    if (tableCount >= 0) {
-        res.json({ 
-            success: true,  
-            count: tableCount
-        });
-    } else {
-        res.status(500).json({ 
-            success: false, 
-            count: tableCount
         });
     }
 });
@@ -169,13 +115,18 @@ router.get("/filter-figures", async (req, res) => {
     
 
     const data = await appService.selectFiguresDynamic(filters);
-    res.json({ data });
+
+    if (data !== false) {
+        return res.status(200).json({ success: true, data });
+    }
+
+    return res.status(500).json({ success: false, message: "Invalid query" });
 });
 
-router.get('/movements-threshold', async (req, res) => {
+router.get('/organizations-threshold', async (req, res) => {
     const threshold = parseInt(req.query.threshold) || 1;
     
-    const data = await appService.getMovementsWithMinEvents(threshold);
+    const data = await appService.getOragnizationWithMinFigures(threshold);
     
     if (data) {
         res.status(200).json({ success: true, data: data });

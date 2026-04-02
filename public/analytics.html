@@ -43,6 +43,7 @@
         <thead>
             <tr>
                 <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>MovementID</th>
                 <th>MovementName</th>
                 <th>EventCount</th>
             </tr>
@@ -62,16 +63,16 @@
     <hr><br> <!-- ========================================================================= -->
 
     <h2>Aggregation with HAVING Query</h2>
-    <p>Find movements that have at least this many events:</p>
+    <p>Find organizations that have at least this many figures:</p>
     <input type="number" id="havingThresholdInput" value="2" min="1">
-    <button type="button" id="loadAggregateHavingBtn">Search Movements</button>
+    <button type="button" id="loadAggregateHavingBtn">Search Organizations</button>
     <div id="aggregateHavingMsg" style="margin-top: 10px; font-weight: bold;"></div>
 
     <table id="aggregateHavingTable" border="1" style="display: none; margin-top: 10px;">
         <thead>
             <tr>
-                <th>Movement Name</th>
-                <th>Total Events</th>
+                <th>OraginzationID</th>
+                <th>OrganizationName</th>
             </tr>
         </thead>
         <tbody>

@@ -106,7 +106,18 @@ async function insertEvent(event) {
 
     const msg = document.getElementById('insertResultMsg');
     const eventID = document.getElementById('insertId').value;
+
+    const existsEvent = await fetch(`/event/${eventID}`, {
+        method: 'GET'
+    });
+
+    if (existsEvent.status !== 404) {
+        msg.textContent = "eventID must be Unqiue!";
+        return;
+    }
+
     const movementID = document.getElementById('insertMovementId').value;
+
     const name = document.getElementById('insertName').value;
     const type = document.getElementById('insertType').value;
     const birthInput = document.getElementById('insertBirth').value;
@@ -140,6 +151,10 @@ async function insertEvent(event) {
     } catch (e) {
         msg.textContent = 'Network error while inserting.';
         return;
+    }
+
+    if (response.error !== undefined && response.error === "MovementID does not exist.") {
+        return response.error;
     }
 
     let result = {};
@@ -458,13 +473,13 @@ function addFilterRow() {
     const container = document.getElementById('filter-container');
     const newRow = document.createElement('div');
     newRow.className = 'filter-row';
-    newRow.style.marginBottom = "10px";
 
     newRow.innerHTML = `
         <select class="logic-input">
             <option value="AND">AND</option>
             <option value="OR">OR</option>
         </select>
+
         <select class="field-input">
             <option value="FigureID">Figure ID</option>
             <option value="Name">Name</option>
@@ -476,12 +491,24 @@ function addFilterRow() {
             <option value="Nationality">Nationality</option>
         </select>
 
-        <span style="margin: 0 10px;"> = </span>
-        <input type="hidden" class="op-input" value="=">
+        <span> = </span>
+        <input type="text" class="val-input">
 
-        <input type="text" class="val-input" placeholder="Value">
         <button type="button" onclick="this.parentElement.remove()">Remove</button>
     `;
+
+    const fieldSelect = newRow.querySelector('.field-input');
+    const input = newRow.querySelector('.val-input');
+
+    fieldSelect.addEventListener('change', () => {
+        input.type = (fieldSelect.value === "FigureID" || fieldSelect.value === "Lifespan") 
+                     ? "number" 
+                     : (fieldSelect.value === "BirthDate" || fieldSelect.value === "DeathDate") 
+                         ? "date" 
+                         : "text";
+        input.value = "";
+    });
+
     container.appendChild(newRow);
 }
 
@@ -653,7 +680,7 @@ async function fetchAggregateGroupBy() {
     messageElement.textContent = 'Loaded successfully.';
 }
 
-// Fills the aggregate HAVING table (movements with >= X events)
+// Fills the aggregate HAVING table (organzations with >= X figures)
 async function fetchAggregateHaving() {
     const thresholdVal = document.getElementById('havingThresholdInput').value;
     const messageElement = document.getElementById('aggregateHavingMsg');
@@ -664,12 +691,12 @@ async function fetchAggregateHaving() {
     const tableBody = tableElement.querySelector('tbody');
 
     if (!thresholdVal || thresholdVal < 1) {
-        messageElement.textContent = 'Please enter valid number of events (1 or more).';
+        messageElement.textContent = 'Please enter valid number of figures (1 or more).';
         tableElement.style.display = 'none';
         return;
     }
 
-    const response = await fetch(`/movements-threshold?threshold=${thresholdVal}`, {
+    const response = await fetch(`/organizations-threshold?threshold=${thresholdVal}`, {
         method: 'GET'
     });
 
@@ -684,7 +711,7 @@ async function fetchAggregateHaving() {
     const rows = responseData.data;
 
     if (rows.length === 0) {
-        messageElement.textContent = `No movements found with ${thresholdVal} or more events.`;
+        messageElement.textContent = `No organizations found with ${thresholdVal} or more figures.`;
         tableElement.style.display = 'none';
         return;
     }
@@ -701,7 +728,7 @@ async function fetchAggregateHaving() {
         });
     });
 
-    messageElement.textContent = `Successfully found ${rows.length} movement(s).`;
+    messageElement.textContent = `Successfully found ${rows.length} organization(s).`;
     tableElement.style.display = 'table';
 }
 

@@ -76,32 +76,9 @@ async function testOracleConnection() {
     });
 }
 
-async function fetchDemotableFromDb() {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DEMOTABLE');
-        return result.rows;
-    }).catch(() => {
-        return [];
-    });
-}
-
-
-async function initiateDemotable() {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(`
-            CREATE TABLE DEMOTABLE (
-                id NUMBER PRIMARY KEY,
-                name VARCHAR2(20)
-            )
-        `);
-        return true;
-    }).catch(() => {
-        return false;
-    });
-}
-
 async function insertEvent(id, movementid, name, type, startDate, endDate, duration) {
     return await withOracleDB(async (connection) => {
+        try {
         const result = await connection.execute(
             `INSERT INTO EVENT (MovementID, EventID, Name, Type, StartDate, EndDate, Duration)
              VALUES (:mov, :ev, :nm, :tp, TO_DATE(:sd, 'YYYY-MM-DD'), TO_DATE(:ed, 'YYYY-MM-DD'), :dur)`,
@@ -116,46 +93,19 @@ async function insertEvent(id, movementid, name, type, startDate, endDate, durat
             },
             { autoCommit: true }
         );
-        return result.rowsAffected > 0;
-    });
-}
 
-
-
-async function insertDemotable(id, name) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `INSERT INTO DEMOTABLE (id, name) VALUES (:id, :name)`,
-            [id, name],
-            { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
-    });
-}
-
-async function updateNameDemotable(oldName, newName) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `UPDATE DEMOTABLE SET name=:newName where name=:oldName`,
-            [newName, oldName],
-            { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
-    });
-}
-
-async function countDemotable() {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
-        return result.rows[0][0];
-    }).catch(() => {
-        return -1;
+        return { success: true };
+        
+        } catch (err) {
+            if (err.message.includes("ORA-02291")) {
+                    return {
+                    success: false, 
+                    error: "MovementID does not exist." 
+                };
+            }
+        
+            return { success: false, error: "Insert failed." };
+        }
     });
 }
 
@@ -282,16 +232,15 @@ async function selectFiguresDynamic(filters) {
     });
 }
 
-async function getMovementsWithMinEvents(minEvents) {
+async function getOragnizationWithMinFigures(minFigures) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT m.MovementID, m.Name, COUNT(e.EventID) AS Total_Events 
-             FROM Movement m 
-             JOIN Event e ON m.MovementID = e.MovementID 
-             GROUP BY m.MovementID 
-             HAVING COUNT(e.EventID) >= :minEvents
-             ORDER BY Total_Events DESC`,
-            [minEvents]
+            `SELECT o.OrganizationID, o.Name
+            FROM Organization o
+            JOIN MemberOf m ON o.OrganizationID = m.OrganizationID
+            GROUP BY o.OrganizationID, o.Name
+            HAVING COUNT(m.FigureID) >= :minFigures`,
+            [minFigures]
         );
         return result.rows;
     }).catch((err) => {
@@ -324,12 +273,13 @@ async function figuresInSelectedEvents(eventIDs) {
         const result = await connection.execute(
             `SELECT hf.FigureID, hf.Name
              FROM HistoricalFigure hf
-             WHERE NOT EXISTS (SELECT e.EventID
-                               FROM Event e
-                               WHERE EventID IN (${eventIDs.join(',')})
-                               MINUS (SELECT p.EventID
-                                      FROM ParticipatedIn p
-                                      WHERE p.FigureID = hf.FigureID))`,
+             WHERE NOT EXISTS ((SELECT e.EventID
+                                FROM Event e
+                                WHERE e.EventID IN (${eventIDs.join(',')}))
+                                MINUS 
+                               (SELECT p.EventID
+                                FROM ParticipatedIn p
+                                WHERE p.FigureID = hf.FigureID))`,
         );
 
         return result.rows;
@@ -349,34 +299,6 @@ async function lineageSelfJoin() {
         return -1;
     });
 }
-
-async function fetchCitation(url) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `SELECT Title, Author, CreatedDate
-             FROM Citation
-             WHERE URL = :url`,
-            { url }
-        );
-
-        if (!result.rows || result.rows.length !== 1) {
-            return false;
-        }
-
-        const row = result.rows[0];
-        const title = row[0];
-        const author = row[1];
-        const createdDate = row[2];
-        const createdDateStr = createdDate ? new Date(createdDate).toISOString().slice(0, 10) : '';
-
-        return `Title: ${title}\nAuthor: ${author}\nCreated: ${createdDateStr}`;
-    }).catch(() => {
-        return false;
-    });
-}
-
-
-
 
 /*
 Ben's Queries
@@ -407,7 +329,7 @@ async function projectColumns(columns) {
 async function importantMovements() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            'SELECT m.Name, COUNT(e.EventID) AS Total_Events FROM Movement m JOIN Event e ON m.movementID = e.movementID GROUP BY m.Name ORDER BY Total_Events DESC');
+            'SELECT m.movementID, m.Name, COUNT(e.EventID) AS Total_Events FROM Movement m JOIN Event e ON m.movementID = e.movementID GROUP BY m.movementID, m.Name ORDER BY Total_Events DESC');
         return result.rows;
     }).catch(() => {
         return false;
@@ -426,7 +348,7 @@ async function geographicDistribution() {
                 FROM Event e
                 JOIN LocatedAt l ON e.EventID = l.EventID
                 GROUP BY l.Country, l.Name, l.City
-            ) AS VenueCounts
+            ) VenueCounts
             GROUP BY Country
             ORDER BY MaxEventsAtAnyLocationInCountry DESC
         `);
@@ -434,13 +356,34 @@ async function geographicDistribution() {
     }).catch(() => false);
 }
 
+async function fetchCitation(url) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT Title, Author, CreatedDate
+             FROM Citation
+             WHERE URL = :url`,
+            { url }
+        );
+        
+
+        if (!result.rows || result.rows.length !== 1) {
+            return false;
+        }
+
+        const row = result.rows[0];
+        const title = row[0];
+        const author = row[1];
+        const createdDate = row[2];
+        const createdDateStr = createdDate ? new Date(createdDate).toISOString().slice(0, 10) : '';
+
+        return `Title: ${title}\nAuthor: ${author}\nCreated: ${createdDateStr}`;
+    }).catch(() => {
+        return false;
+    });
+}
+
 module.exports = {
     testOracleConnection,
-    fetchDemotableFromDb,
-    initiateDemotable,
-    insertDemotable,
-    updateNameDemotable,
-    countDemotable,
     fetchFigures,
     fetchEvents,
     fetchFigure,
@@ -448,7 +391,7 @@ module.exports = {
     updateEvent,
     deleteEvent,
     selectFiguresDynamic,
-    getMovementsWithMinEvents,
+    getOragnizationWithMinFigures,
     getArtifactsByFigure,
     figuresInSelectedEvents,
     lineageSelfJoin,

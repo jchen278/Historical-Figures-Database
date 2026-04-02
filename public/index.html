@@ -57,13 +57,13 @@
     <h2>Insert Event</h2>
     <p>Fill in all required fields to insert a new event.</p>
     <form id="insertForm">
-        EventID: <input type="number" id="insertId" placeholder="Enter EventID" required> <t>(required)</t><br><br>
-        MovementID: <input type="number" id="insertMovementId" placeholder="Enter MovementID"> <t>(required)</t><br><br>
-        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100"> <t>(required)</t><br><br>
-        Type: <input type="text" id="insertType" placeholder="Enter Type" maxlength="50"> <t>(required)</t><br><br>
-        StartDate: <input type="date" id="insertBirth" placeholder="Enter StartDate"> <t>(required)</t><br><br>
-        EndDate: <input type="date" id="insertDeath" placeholder="Enter EndDate"> <t>(required)</t><br><br>
-        Duration: <input type="text" id="insertDuration" placeholder="Enter Duration" maxlength="20"> <t>(required)</t><br><br>
+        EventID: <input type="number" id="insertId" placeholder="Enter EventID" required> <t>(required, unique)</t><br><br>
+        MovementID: <input type="number" id="insertMovementId" placeholder="Enter MovementID" required> <t>(required, must exist)</t><br><br>
+        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="100" required> <t>(required)</t><br><br>
+        Type: <input type="text" id="insertType" placeholder="Enter Type" maxlength="50" required> <t>(required)</t><br><br>
+        StartDate: <input type="date" id="insertBirth" placeholder="Enter StartDate"required> <t>(required)</t><br><br>
+        EndDate: <input type="date" id="insertDeath" placeholder="Enter EndDate" required> <t>(required)</t><br><br>
+        Duration: <input type="text" id="insertDuration" placeholder="Enter Duration" maxlength="20" required> <t>(required)</t><br><br>
         <button type="submit">Insert</button>
     </form>
     <!-- A placeholder to display messages related to the insert operation. -->
@@ -74,7 +74,7 @@
     <h2>Update Event</h2>
     <p>Enter eventID and only the fields you want to update.</p>
     <form id="updateForm">
-        EventID: <input type="number" id="updateId" placeholder="Enter Eve ntID" required> <t>(required)</t><br><br>
+        EventID: <input type="number" id="updateId" placeholder="Enter EventID" required> <t>(required)</t><br><br>
         MovementID: <input type="number" id="updateMovementId" placeholder="Enter MovementID"> <br><br>
         Name: <input type="text" id="updateName" placeholder="Enter Name" maxlength="100"> <br><br>
         Type: <input type="text" id="updateType" placeholder="Enter Type" maxlength="50"> <br><br>
